@@ -1450,7 +1450,7 @@
           };
           return;
         }
-        const savedMember = sessionStorage.getItem(SESSION_MEMBER_KEY);
+        const savedMember = localStorage.getItem(SESSION_MEMBER_KEY);
         if (savedMember) {
           const parsed = JSON.parse(savedMember);
           if (parsed && parsed.fbName && parsed.fbUrl) {
@@ -1627,7 +1627,7 @@
     function exitAdminMode() {
       currentUser = null;
       sessionStorage.removeItem(SESSION_ADMIN_TOKEN_KEY);
-      sessionStorage.removeItem(SESSION_MEMBER_KEY);
+      localStorage.removeItem(SESSION_MEMBER_KEY);
       closeModal('adminDrawer');
       renderMemberStatusPill();
       renderTickets();
@@ -1745,7 +1745,7 @@
           verified: true,
           agreedAffidavit: true
         };
-        sessionStorage.setItem(SESSION_MEMBER_KEY, JSON.stringify(res.member));
+        localStorage.setItem(SESSION_MEMBER_KEY, JSON.stringify(res.member));
 
         errBox.classList.add('hidden');
         disambigBox.classList.add('hidden');
@@ -1798,7 +1798,7 @@
 
     function logoutMember() {
       currentUser = null;
-      sessionStorage.removeItem(SESSION_MEMBER_KEY);
+      localStorage.removeItem(SESSION_MEMBER_KEY);
       renderMemberStatusPill();
       renderTickets();
       showToast('已登出社員驗證狀態');

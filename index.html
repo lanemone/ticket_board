@@ -335,12 +335,11 @@
         <select id="filterPrice" onchange="renderTickets()"
                 class="w-full bg-surface border border-white/15 text-zinc-200 text-xs px-2 sm:px-3 py-2.5 focus:outline-none focus:border-white truncate">
           <option value="ALL" data-i18n="opt_price_all">全部票價</option>
-          <option value="5880">NT$ 5,880</option>
+          <option value="5980">NT$ 5,880</option>
           <option value="5380">NT$ 5,380</option>
-          <option value="4880">NT$ 4,880</option>
-          <option value="3880">NT$ 3,880</option>
-          <option value="2880">NT$ 2,880</option>
-          <option value="1880">NT$ 1,880</option>
+          <option value="4980">NT$ 4,880</option>
+          <option value="3980">NT$ 3,880</option>
+          <option value="2980">NT$ 2,880</option>
           <option value="800">NT$ 800</option>
         </select>
 
@@ -552,12 +551,11 @@
           <div>
             <label id="postPriceLabel" class="block text-xs font-bold text-zinc-300 mb-1">官方票價級距 (鎖定原價) *</label>
             <select id="postPrice" onchange="updateCalculatedTotal()" class="w-full min-h-[44px] bg-void border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
-              <option value="5880">NT$ 5,880 (特區對號座)</option>
+              <option value="5980">NT$ 5,980</option>
               <option value="5380">NT$ 5,380</option>
-              <option value="4880">NT$ 4,880</option>
-              <option value="3880">NT$ 3,880</option>
-              <option value="2880">NT$ 2,880</option>
-              <option value="1880">NT$ 1,880</option>
+              <option value="4980">NT$ 4,980</option>
+              <option value="3980">NT$ 3,980</option>
+              <option value="2980">NT$ 2,980</option>
               <option value="800">NT$ 800</option>
             </select>
           </div>
@@ -596,10 +594,11 @@
             <div>
               <label data-i18n="swap_want_price" class="block text-[11px] text-zinc-300 mb-1">想換票價區間</label>
               <select id="swapWantPrice" class="w-full min-h-[40px] bg-void border border-white/20 px-2.5 py-1.5 text-xs text-white">
-                <option value="5880">NT$ 5,880 (特區)</option>
+                <option value="5980">NT$ 5,980</option>
                 <option value="5380">NT$ 5,380</option>
-                <option value="4880">NT$ 4,880</option>
-                <option value="3880">NT$ 3,880</option>
+                <option value="4980">NT$ 4,980</option>
+                <option value="3980">NT$ 3,980</option>
+                <option value="2980">NT$ 2,980</option>
                 <option value="不限級距 (依票面差額互補)">不限級距 (依票面差額互補)</option>
               </select>
             </div>
@@ -691,12 +690,11 @@
           <div>
             <label class="block text-xs font-bold text-zinc-300 mb-1">官方票價級距 (鎖定原價) *</label>
             <select id="editPrice" onchange="updateEditCalculatedTotal()" class="w-full min-h-[44px] bg-void border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
-              <option value="5880">NT$ 5,880 (特區對號座)</option>
+              <option value="5980">NT$ 5,980</option>
               <option value="5380">NT$ 5,380</option>
-              <option value="4880">NT$ 4,880</option>
-              <option value="3880">NT$ 3,880</option>
-              <option value="2880">NT$ 2,880</option>
-              <option value="1880">NT$ 1,880</option>
+              <option value="4980">NT$ 4,980</option>
+              <option value="3980">NT$ 3,980</option>
+              <option value="2980">NT$ 2,980</option>
               <option value="800">NT$ 800</option>
             </select>
           </div>
@@ -734,10 +732,11 @@
             <div>
               <label class="block text-[11px] text-zinc-300 mb-1">想換票價區間</label>
               <select id="editSwapWantPrice" class="w-full min-h-[40px] bg-void border border-white/20 px-2.5 py-1.5 text-xs text-white">
-                <option value="5880">NT$ 5,880 (特區)</option>
+                <option value="5980">NT$ 5,980</option>
                 <option value="5380">NT$ 5,380</option>
-                <option value="4880">NT$ 4,880</option>
-                <option value="3880">NT$ 3,880</option>
+                <option value="4980">NT$ 4,980</option>
+                <option value="3980">NT$ 3,980</option>
+                <option value="2980">NT$ 2,980</option>
                 <option value="不限級距 (依票面差額互補)">不限級距 (依票面差額互補)</option>
               </select>
             </div>
@@ -2124,7 +2123,7 @@
     }
 
     function updateCalculatedTotal() {
-      const price = Number(document.getElementById('postPrice').value || 5880);
+      const price = Number(document.getElementById('postPrice').value || 5980);
       const qty = Number(document.getElementById('postQty').value || 1);
       const total = (price + 200) * qty;
       document.getElementById('calculatedTotalText').textContent = `NT$ ${total.toLocaleString()}`;
@@ -2290,7 +2289,7 @@
     }
 
     function updateEditCalculatedTotal() {
-      const price = Number(document.getElementById('editPrice').value || 5880);
+      const price = Number(document.getElementById('editPrice').value || 5980);
       const qty = Number(document.getElementById('editQty').value || 1);
       const total = (price + 200) * qty;
       document.getElementById('editCalculatedTotalText').textContent = `NT$ ${total.toLocaleString()}`;

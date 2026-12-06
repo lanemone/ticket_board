@@ -796,7 +796,7 @@
       </div>
 
       <div class="space-y-1.5">
-        <div data-i18n="msg_prefill_label" class="text-xs font-semibold text-zinc-400">已為您準備好打招呼訊息（跳轉時自動帶入）：</div>
+        <div data-i18n="msg_prefill_label" class="text-xs font-semibold text-zinc-400">已為您準備好打招呼訊息（可點選下方複製傳送）：</div>
         <div id="prefilledMsgPreview" class="bg-void border border-white/15 p-3 text-xs text-zinc-200 leading-relaxed select-all"></div>
       </div>
 
@@ -841,7 +841,7 @@
         </button>
         <button type="button" onclick="processSellerStatusUpdate('sellerConfirmMatch')" data-i18n="seller_done_btn"
                 class="min-h-[44px] bg-white hover:bg-zinc-200 text-void font-bold text-xs transition">
-          最終確認結案
+          已成交
         </button>
       </div>
 
@@ -1157,12 +1157,12 @@
         msg_modal_title: "前往 Messenger 私訊聯繫",
         msg_safety_title: "【媒合與防詐重要提醒・本平台不涉交易】",
         msg_safety_list: "<li><strong>本平台僅提供社團資訊媒合，完全不經手款項與票券</strong>，後續匯款或面交取票請雙方自行約定。</li><li>拓元統一於 <strong>2027/03/01 起</strong>才開放 ibon 取票，目前皆無實體紙本票券。</li><li>私訊後請務必約<strong>「10 秒視訊通話」</strong>親眼核對拓元訂單畫面與本人身分，<strong>切勿在未視訊核對前一次匯出全額！</strong></li>",
-        msg_prefill_label: "已為您準備好打招呼訊息（跳轉時自動帶入）：",
+        msg_prefill_label: "已為您準備好打招呼訊息（可點選下方複製傳送）：",
         msg_step1_btn: "步驟 1：開啟 Messenger 傳送私訊",
         seller_modal_title: "更新這筆票券的狀態",
         seller_pin_label: "請輸入刊登時自設的 4 位數 PIN 碼 *",
         seller_reopen_btn: "駁回 / 恢復開放中",
-        seller_done_btn: "最終確認結案",
+        seller_done_btn: "已成交",
         report_modal_title: "檢舉加價轉售或詐騙行為",
         report_reason_label: "違規情況 *",
         report_detail_label: "經過說明 *",
@@ -2537,7 +2537,7 @@
         closeModal('sellerActionModal');
         await fetchPublicTickets(false);
         if (actionType === 'sellerConfirmMatch') {
-          showToast(`✓ 單號 #${ticket.id} 已最終確認結案為「已媒合」！`);
+          showToast(`✓ 單號 #${ticket.id} 已最終確認為「已媒合」！`);
         } else if (actionType === 'reopen') {
           showToast(`✓ 單號 #${ticket.id} 已恢復為「開放中」！`);
         } else {

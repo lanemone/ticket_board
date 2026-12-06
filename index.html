@@ -378,8 +378,8 @@
       <div class="flex flex-col md:flex-row items-center justify-center md:justify-end gap-2 md:gap-3">
         <span data-i18n="footer_disclaimer" class="leading-relaxed">本平台僅供社團資訊媒合，不涉金流與票券交易・嚴禁加價轉售</span>
         <button type="button" id="secretAdminLockBtn"
-                class="admin-tap-zone font-mono text-[11px] text-zinc-600 hover:text-zinc-300 border border-transparent min-w-[64px] min-h-[44px] px-3 py-2 inline-flex items-center justify-center whitespace-nowrap shrink-0 transition">
-          [ 管理 ]
+        class="admin-tap-zone font-mono text-[11px] text-zinc-600 border border-transparent min-w-[64px] min-h-[44px] px-3 py-2 inline-flex items-center justify-center whitespace-nowrap shrink-0 cursor-default select-none">
+          v35.0
         </button>
       </div>
     </div>
@@ -1560,7 +1560,7 @@
           btn.style.color = '';
         }, 180);
 
-        if (lockClickCount >= 5) {
+        if (lockClickCount >= 7) {
           lockClickCount = 0;
           if (currentUser && currentUser.isAdmin && currentUser.adminToken) {
             openAdminDrawerDirect();

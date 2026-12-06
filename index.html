@@ -434,7 +434,7 @@
             社團內有同名成員，請從 FB 社團「成員列表」點進您的個人頁面，複製網址貼上（格式：https://www.facebook.com/groups/725970700920921/user/您的ID）：
           </div>
           <label data-i18n="verify_url_label" class="block text-xs font-bold text-zinc-300">FB 個人主頁網址 *</label>
-          <input type="url" id="verifyUrlInput" placeholder="https://www.facebook.com/你的帳號"
+          <input type="url" id="verifyUrlInput" placeholder="https://www.facebook.com/您的帳號"
                  class="w-full min-h-[44px] bg-void border border-white/20 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white" />
         </div>
 
@@ -1773,7 +1773,7 @@
       }
       if (!fbUrl || !/^https?:\/\/(www\.|m\.)?facebook\.com\//i.test(fbUrl)) {
         disambigBox.classList.remove('hidden');
-        document.getElementById('verifyDisambiguateHint').textContent = '請填入正確的 FB 個人主頁網址（https://www.facebook.com/...），方便板主核對後開通：';
+        document.getElementById('verifyDisambiguateHint').textContent = '請填入正確的 FB 個人主頁網址（https://www.facebook.com/groups/725970700920921/user/您的ID），方便板主核對後開通：';
         document.getElementById('verifyUrlInput').focus();
         showToast('請補填正確的 FB 個人主頁網址後再送出申請');
         return;
@@ -2402,11 +2402,11 @@
       } else {
         const reminderZh = `（完成媒合後，請記得回 L'Anemone TB 互助板將單號 #${ticket.id} 標記為「已媒合」，避免其他虹飯重複私訊喔：${directUrl}）`;
         if (typeKey === 'sell') {
-          msg = `嗨你好！我在 L'Anemone TB 互助看板看到你讓出的「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」（${ticket.date} ${ticket.seat} ${ticket.qty}張 / 原價含服務費 NT$${total.toLocaleString()}，單號 #${ticket.id}），請問還有嗎？方便約時間在 Messenger 用 10 秒視訊確認一下拓元訂單嗎？謝謝你！\n${reminderZh}`;
+          msg = `嗨您好！我在 L'Anemone TB 互助看板看到您讓出的「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」（${ticket.date} ${ticket.seat} ${ticket.qty}張 / 原價含服務費 NT$${total.toLocaleString()}，單號 #${ticket.id}），請問還有嗎？方便約時間在 Messenger 用 10 秒視訊確認一下拓元訂單嗎？謝謝您！\n${reminderZh}`;
         } else if (typeKey === 'swap') {
-          msg = `嗨你好！我在 L'Anemone TB 互助看板看到你的「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」換票單（持有 ${ticket.date} ${ticket.seat} ${ticket.qty}張，單號 #${ticket.id}），想跟你聊聊換票細節並約視訊對訂單！\n${reminderZh}`;
+          msg = `嗨您好！我在 L'Anemone TB 互助看板看到您的「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」換票單（持有 ${ticket.date} ${ticket.seat} ${ticket.qty}張，單號 #${ticket.id}），想跟您聊聊換票細節並約視訊對訂單！\n${reminderZh}`;
         } else {
-          msg = `嗨你好！我在 L'Anemone TB 互助看板看到你在求「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」（${ticket.date} ${ticket.qty}張，單號 #${ticket.id}），我這邊剛好有多票可以原價讓出，方便私訊聊聊並約視訊對訂單嗎？\n${reminderZh}`;
+          msg = `嗨您好！我在 L'Anemone TB 互助看板看到您在求「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」（${ticket.date} ${ticket.qty}張，單號 #${ticket.id}），我這邊剛好有多票可以原價讓出，方便私訊聊聊並約視訊對訂單嗎？\n${reminderZh}`;
         }
       }
 

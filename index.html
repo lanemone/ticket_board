@@ -190,6 +190,14 @@
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
+
+    #affidavitCheck:checked + .custom-checkbox-box {
+      background-color: #ffffff;
+      border-color: #ffffff;
+    }
+    #affidavitCheck:checked + .custom-checkbox-box svg {
+      opacity: 1;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-white selection:text-void">
@@ -439,8 +447,14 @@
         </div>
 
         <label for="affidavitCheck" class="flex items-start gap-3 p-3.5 bg-void border border-white/15 cursor-pointer select-none active:border-white/40">
-          <input type="checkbox" id="affidavitCheck" required
-                 class="shrink-0 mt-0.5 w-5 h-5 accent-white cursor-pointer" />
+          <div class="relative shrink-0 mt-0.5 w-5 h-5">
+            <input type="checkbox" id="affidavitCheck" required class="sr-only" />
+            <div class="custom-checkbox-box w-5 h-5 border border-white/50 bg-surface flex items-center justify-center transition">
+              <svg class="w-3.5 h-3.5 text-void opacity-0 transition-opacity" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 10.5l4 4 8-8" />
+              </svg>
+            </div>
+          </div>
           <span data-i18n="verify_affidavit" class="text-[11px] text-zinc-300 leading-relaxed">
             <strong>《社團公約與反黃牛切結》</strong>：本人承諾僅以官方原價（含拓元服務費）讓票或換票，絕不加價、綁物、冒名或詐騙；並了解本平台僅作資訊媒合、不涉任何交易責任，若經檢舉加價屬實，同意版主永久除名並退出社團。
           </span>

@@ -1846,7 +1846,7 @@
         showToast('驗證連線失敗：' + err.message);
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = '確認進入';
+        submitBtn.textContent = '確認';
       }
     }
 
@@ -2468,7 +2468,7 @@
       if (seatInput) {
         seatInput.required = (mode !== 'wish');
         seatInput.placeholder = mode === 'wish'
-          ? (currentLang === 'ja' ? '例：全席種相談可 / 1階スタンド希望' : (currentLang === 'en' ? 'e.g. Any section / Lower tier' : '如：全區皆可 / 希望特區或1樓看台'))
+          ? (currentLang === 'ja' ? '例：全席種相談可 / 1階スタンド希望' : (currentLang === 'en' ? 'e.g. Any section / Lower tier' : '如：全區皆可 / 希望特區或1樓'))
           : (currentLang === 'ja' ? '例：2階紅2Bエリア / 8列' : (currentLang === 'en' ? 'e.g. Sec Red 2B / Row 8' : '如：2樓紅2B區 / 8排'));
       }
 
@@ -3033,6 +3033,10 @@
     // 10. 前端 Canvas 自動壓縮檢舉截圖 (<40KB)
     // =========================================================================
     function openReportModal(ticketId) {
+      if (!currentUser || !currentUser.verified) {
+        openVerifyModal();
+        return;
+      }
       const ticket = boardTickets.find(tkt => tkt.id === ticketId);
       if (!ticket) return;
       activeTicketIdForReport = ticketId;
@@ -3070,15 +3074,19 @@
         const img = new Image();
         img.onload = function () {
           const canvas = document.createElement('canvas');
-          const maxWidth = 640;
+          const maxWidth = 600;
           const scale = Math.min(1, maxWidth / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
 
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-          compressedReportBase64 = canvas.toDataURL('image/jpeg', 0.55);
+          let dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+          if (dataUrl.length > 46000) {
+            dataUrl = canvas.toDataURL('image/jpeg', 0.38);
+          }
+          compressedReportBase64 = dataUrl;
           const approxKb = Math.round((compressedReportBase64.length * 3) / 4 / 1024);
 
           document.getElementById('compressedPreviewImg').src = compressedReportBase64;
@@ -3094,10 +3102,15 @@
 
     async function submitCompressedReport(e) {
       e.preventDefault();
+      if (!currentUser || !currentUser.verified) {
+        openVerifyModal();
+        return;
+      }
       const ticket = boardTickets.find(tkt => tkt.id === activeTicketIdForReport);
       if (!ticket) return;
 
-      if (!compressedReportBase64) {
+      const safeCompressed = sanitizeImageDataUrl(compressedReportBase64);
+      if (!safeCompressed) {
         showToast(t('toast_need_screenshot'));
         return;
       }
@@ -3111,7 +3124,7 @@
           reporterName: currentUser.name,
           reason: document.getElementById('reportReason').value,
           detail: document.getElementById('reportDetail').value.trim(),
-          imageBase64: compressedReportBase64
+          imageBase64: safeCompressed
         });
 
         if (!res.ok) {
@@ -3175,44 +3188,47 @@
       if (reports.length === 0) {
         reportsList.innerHTML = `<div class="text-xs text-zinc-400 p-6 text-center border border-white/10 bg-void">目前無待審核檢舉案件</div>`;
       } else {
-        reportsList.innerHTML = reports.map(rpt => `
-          <div class="border border-rose-500/40 bg-void p-4 flex flex-col md:flex-row gap-4 justify-between">
-            <div class="space-y-1.5 text-xs flex-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2 py-0.5 bg-rose-500/20 text-rose-300 font-bold">${escapeHtml(rpt.reason)}</span>
-                <span class="text-zinc-500 font-mono">#${escapeHtml(rpt.id)} / #${escapeHtml(rpt.ticketId)}</span>
+        reportsList.innerHTML = reports.map(rpt => {
+          const safeImg = sanitizeImageDataUrl(rpt.imageBase64);
+          return `
+            <div class="border border-rose-500/40 bg-void p-4 flex flex-col md:flex-row gap-4 justify-between">
+              <div class="space-y-1.5 text-xs flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 bg-rose-500/20 text-rose-300 font-bold">${escapeHtml(rpt.reason)}</span>
+                  <span class="text-zinc-500 font-mono">#${escapeHtml(rpt.id)} / #${escapeHtml(rpt.ticketId)}</span>
+                </div>
+                <div class="text-zinc-200">
+                  被檢舉人：<strong class="text-rose-300">${escapeHtml(rpt.targetName)}</strong>
+                  (<a href="${sanitizeUrl(rpt.targetUrl)}" target="_blank" rel="noopener noreferrer" class="underline text-sky-400">查看 FB</a>)
+                </div>
+                <div class="text-zinc-300">檢舉人：${escapeHtml(rpt.reporterName)}・說明：${escapeHtml(rpt.detail)}</div>
+                <div class="pt-2 flex flex-wrap gap-2">
+                  <button type="button" onclick="executeBanAndPurge('${escapeAttr(rpt.id)}', '${escapeAttr(rpt.ticketId)}', '${escapeAttr(rpt.targetName)}', '${escapeAttr(rpt.targetUrl)}', '${escapeAttr(rpt.reason)}')"
+                          class="min-h-[38px] px-3.5 py-1.5 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition">
+                    確認違規：下架貼文並從白名單除名封鎖
+                  </button>
+                  <button type="button" onclick="dismissReport('${escapeAttr(rpt.id)}')"
+                          class="min-h-[38px] px-3 py-1.5 border border-white/15 bg-surface text-zinc-300 text-xs font-semibold">
+                    駁回
+                  </button>
+                </div>
               </div>
-              <div class="text-zinc-200">
-                被檢舉人：<strong class="text-rose-300">${escapeHtml(rpt.targetName)}</strong>
-                (<a href="${escapeHtml(rpt.targetUrl)}" target="_blank" class="underline text-sky-400">查看 FB</a>)
-              </div>
-              <div class="text-zinc-300">檢舉人：${escapeHtml(rpt.reporterName)}・說明：${escapeHtml(rpt.detail)}</div>
-              <div class="pt-2 flex flex-wrap gap-2">
-                <button type="button" onclick="executeBanAndPurge('${rpt.id}', '${rpt.ticketId}', '${escapeAttr(rpt.targetName)}', '${escapeAttr(rpt.targetUrl)}', '${escapeAttr(rpt.reason)}')"
-                        class="min-h-[38px] px-3.5 py-1.5 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition">
-                  確認違規：下架貼文並從白名單除名封鎖
-                </button>
-                <button type="button" onclick="dismissReport('${rpt.id}')"
-                        class="min-h-[38px] px-3 py-1.5 border border-white/15 bg-surface text-zinc-300 text-xs font-semibold">
-                  駁回
-                </button>
-              </div>
+              ${safeImg ? `
+                <div class="shrink-0 w-full md:w-52 flex flex-col border border-white/20 bg-surface overflow-hidden">
+                  <button type="button" onclick="openEvidenceLightbox('${escapeAttr(rpt.id)}')"
+                          class="group relative w-full bg-black/90 flex items-center justify-center p-1.5 focus:outline-none">
+                    <img src="${safeImg}" alt="Evidence"
+                         class="w-full max-h-44 object-contain transition-transform duration-200 group-hover:scale-[1.02]" />
+                  </button>
+                  <button type="button" onclick="openEvidenceLightbox('${escapeAttr(rpt.id)}')"
+                          class="w-full min-h-[36px] px-2.5 py-1.5 border-t border-white/15 bg-surfaceelevated hover:bg-white hover:text-void text-[11px] font-bold text-zinc-200 transition text-center">
+                    [ 點擊檢視完整原圖 ]
+                  </button>
+                </div>
+              ` : ''}
             </div>
-            ${rpt.imageBase64 ? `
-              <div class="shrink-0 w-full md:w-52 flex flex-col border border-white/20 bg-surface overflow-hidden">
-                <button type="button" onclick="openEvidenceLightbox('${rpt.id}')"
-                        class="group relative w-full bg-black/90 flex items-center justify-center p-1.5 focus:outline-none">
-                  <img src="${rpt.imageBase64}" alt="Evidence"
-                       class="w-full max-h-44 object-contain transition-transform duration-200 group-hover:scale-[1.02]" />
-                </button>
-                <button type="button" onclick="openEvidenceLightbox('${rpt.id}')"
-                        class="w-full min-h-[36px] px-2.5 py-1.5 border-t border-white/15 bg-surfaceelevated hover:bg-white hover:text-void text-[11px] font-bold text-zinc-200 transition text-center">
-                  [ 點擊檢視完整原圖 ]
-                </button>
-              </div>
-            ` : ''}
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
       const reqList = document.getElementById('pendingRequestsList');
@@ -3223,9 +3239,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2 bg-void border border-white/10 p-2.5 text-xs">
             <div>
               <strong class="text-white">${escapeHtml(req.fbName)}</strong>
-              <a href="${escapeHtml(req.fbUrl)}" target="_blank" class="text-sky-400 underline ml-2">${escapeHtml(req.fbUrl)}</a>
+              <a href="${sanitizeUrl(req.fbUrl)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline ml-2">${escapeHtml(req.fbUrl)}</a>
             </div>
-            <button type="button" onclick="approveNewMemberRequest('${req.id}', '${escapeAttr(req.fbName)}', '${escapeAttr(req.fbUrl)}')"
+            <button type="button" onclick="approveNewMemberRequest('${escapeAttr(req.id)}', '${escapeAttr(req.fbName)}', '${escapeAttr(req.fbUrl)}')"
                     class="min-h-[36px] px-3 py-1 bg-emerald-600 text-white font-bold">
               核准加入
             </button>
@@ -3253,11 +3269,11 @@
               </div>
               <div class="flex items-center gap-2">
                 ${String(tkt.status).toLowerCase() !== 'open' ? `
-                  <button type="button" onclick="adminForceStatus('${tkt.id}', 'reopen')" class="min-h-[34px] px-2.5 py-1 bg-amber-600 text-white font-bold">
+                  <button type="button" onclick="adminForceStatus('${escapeAttr(tkt.id)}', 'reopen')" class="min-h-[34px] px-2.5 py-1 bg-amber-600 text-white font-bold">
                     恢復開放中
                   </button>
                 ` : ''}
-                <button type="button" onclick="adminForceStatus('${tkt.id}', 'delete')" class="min-h-[34px] px-2.5 py-1 bg-rose-600 text-white font-bold">
+                <button type="button" onclick="adminForceStatus('${escapeAttr(tkt.id)}', 'delete')" class="min-h-[34px] px-2.5 py-1 bg-rose-600 text-white font-bold">
                   強制下架
                 </button>
               </div>
@@ -3379,7 +3395,8 @@
 
     function openEvidenceLightbox(reportId) {
       const rpt = adminReportsCache.find(r => r.id === reportId);
-      if (!rpt || !rpt.imageBase64) return;
+      const safeImg = rpt ? sanitizeImageDataUrl(rpt.imageBase64) : '';
+      if (!safeImg) return;
 
       lightboxIsActualSize = false;
       const img = document.getElementById('lightboxFullImg');
@@ -3389,7 +3406,7 @@
       document.getElementById('lightboxTitle').textContent = `#${rpt.id} / #${rpt.ticketId} ・ ${rpt.reason}`;
       document.getElementById('lightboxSubtitle').textContent = `被檢舉人：${rpt.targetName}（檢舉人：${rpt.reporterName}）`;
 
-      img.src = rpt.imageBase64;
+      img.src = safeImg;
       img.className = 'max-w-[95vw] max-h-[82vh] w-auto h-auto object-contain border border-white/20 shadow-2xl transition-all duration-200';
       container.className = 'flex-1 overflow-auto flex items-center justify-center p-3 sm:p-6';
       zoomBtn.textContent = '切換 100% 原始尺寸';
@@ -3462,6 +3479,11 @@
         return escapeHtml(trimmed);
       }
       return 'https://www.facebook.com/groups/725970700920921';
+    }
+
+    function sanitizeImageDataUrl(raw) {
+      const str = String(raw || '').trim();
+      return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(str) ? str : '';
     }
 
     function escapeHtml(str) {

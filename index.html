@@ -2412,10 +2412,19 @@
 
       document.getElementById('prefilledMsgPreview').textContent = msg;
 
-      const fbSlug = String(ticket.posterUrl || '').replace(/^https?:\/\/(www\.|m\.)?facebook\.com\//i, '').replace(/\/+$/, '');
-      const messengerUrl = fbSlug && !fbSlug.startsWith('profile.php') && !fbSlug.startsWith('groups/')
-        ? `https://m.me/${encodeURIComponent(fbSlug)}?text=${encodeURIComponent(msg)}`
-        : sanitizeUrl(ticket.posterUrl || 'https://www.facebook.com/groups/725970700920921');
+      const rawPosterUrl = String(ticket.posterUrl || '').trim();
+      const groupUserMatch = rawPosterUrl.match(/facebook\.com\/groups\/[^\/]+\/user\/([^\/\?\#]+)/i);
+      let targetProfileUrl = '';
+
+      if (groupUserMatch && groupUserMatch[1]) {
+        targetProfileUrl = `https://www.facebook.com/${encodeURIComponent(groupUserMatch[1])}`;
+      } else if (/^https?:\/\/(www\.|m\.)?facebook\.com\//i.test(rawPosterUrl)) {
+        targetProfileUrl = rawPosterUrl;
+      } else {
+        targetProfileUrl = 'https://www.facebook.com/groups/725970700920921';
+      }
+
+      const messengerUrl = sanitizeUrl(targetProfileUrl);
       document.getElementById('messengerDeepLinkBtn').href = messengerUrl;
 
       const btnText = document.getElementById('confirmQueueLockText');

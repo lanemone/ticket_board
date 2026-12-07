@@ -99,7 +99,7 @@
             "name": "L'Arc-en-Ciel 35th 台北小巨蛋演唱會何時開放取票與如何核對訂單？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "拓元售票系統於 2027/03/01 起才開放 ibon 取票。在取票日前進行讓票或換票媒合時，建議雙方透過 Facebook Messenger 進行 10 秒視訊通話親眼核對拓元訂單畫面與社團本人身分後再行約定。"
+              "text": "拓元售票系統於 2027/03/01 起才開放 ibon 取票。在取票日前進行讓票或換票媒合時，建議雙方透過 Facebook Messenger 私訊聯絡時，請務必確認票券訂單畫面。"
             }
           }
         ]
@@ -418,13 +418,13 @@
       </div>
 
       <p data-i18n="verify_desc" class="text-xs text-zinc-300 leading-relaxed bg-void border border-white/10 p-3">
-        只需輸入您在 <strong class="text-white">L'Anemone FC</strong> 社團內的 <strong class="text-white">FB 顯示名稱</strong>，系統將自動比對社團名單並綁定您的個人聯繫帳號，手機操作免切換複製網址。
+        只需輸入您在 <strong class="text-white">L'Anemone FC</strong> 社團內的 <strong class="text-white">FB 顯示名稱</strong>，系統將自動比對社團名單並連結您在社團的個人頁面。
       </p>
 
       <form id="verifyForm" onsubmit="submitMemberVerification(event)" class="space-y-3.5">
         <div>
-          <label data-i18n="verify_name_label" class="block text-xs font-bold text-zinc-300 mb-1.5">FB 顯示名稱 *</label>
-          <input type="text" id="verifyNameInput" required placeholder="例如：hyde 或 寶井秀人"
+          <label data-i18n="verify_name_label" class="block text-xs font-bold text-zinc-300 mb-1.5">FB 顯示名稱 * (大小寫及空白鍵皆需相同)</label>
+          <input type="text" id="verifyNameInput" required placeholder="例如：Hyde Jekyll 或 寶井秀人"
                  class="w-full min-h-[44px] bg-void border border-white/20 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white" />
         </div>
 
@@ -434,7 +434,7 @@
             社團內有同名成員，請從 FB 社團「成員列表」點進您的個人頁面，複製網址貼上（格式：https://www.facebook.com/groups/725970700920921/user/您的ID）：
           </div>
           <label data-i18n="verify_url_label" class="block text-xs font-bold text-zinc-300">FB 個人主頁網址 *</label>
-          <input type="url" id="verifyUrlInput" placeholder="https://www.facebook.com/您的帳號"
+          <input type="url" id="verifyUrlInput" placeholder="https://www.facebook.com/groups/.../user/ID"
                  class="w-full min-h-[44px] bg-void border border-white/20 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white" />
         </div>
 
@@ -442,7 +442,7 @@
           <input type="checkbox" id="affidavitCheck" required
                  class="shrink-0 mt-0.5 w-5 h-5 accent-white cursor-pointer" />
           <span data-i18n="verify_affidavit" class="text-[11px] text-zinc-300 leading-relaxed">
-            <strong>《社團公約與反黃牛切結》</strong>：本人承諾僅以官方原價（含拓元服務費）讓票或換票，絕不加價、綁物或詐騙；並了解本平台僅作資訊媒合、不涉任何交易責任，若經檢舉加價屬實，同意版主永久除名並移出社團。
+            <strong>《社團公約與反黃牛切結》</strong>：本人承諾僅以官方原價（含拓元服務費）讓票或換票，絕不加價、綁物、冒名或詐騙；並了解本平台僅作資訊媒合、不涉任何交易責任，若經檢舉加價屬實，同意版主永久除名並退出社團。
           </span>
         </label>
 
@@ -478,11 +478,11 @@
       </div>
 
       <p class="text-xs text-zinc-300 leading-relaxed">
-        您可以直接複製下方格式化摘要貼回 <strong class="text-white">L'Anemone FC</strong> 社團集中串，讓其他虹飯點擊專屬連結直接私訊您：
+        您可以直接複製下方內容轉貼至 <strong class="text-white">L'Anemone FC</strong> 社團，讓其他虹飯點擊專屬連結直接私訊您：
       </p>
 
       <div class="space-y-1.5">
-        <div class="text-[11px] font-bold text-zinc-400">格式化轉貼內容（含專屬直達連結）：</div>
+        <div class="text-[11px] font-bold text-zinc-400">轉貼內容（含專屬連結）：</div>
         <textarea id="shareSnippetTextarea" readonly rows="6"
                   class="w-full bg-void border border-white/20 p-3 text-xs text-zinc-100 leading-relaxed focus:outline-none select-all"></textarea>
       </div>
@@ -494,7 +494,7 @@
         </button>
         <button type="button" onclick="copyShareDirectLinkOnly()"
                 class="w-full min-h-[44px] border border-white/25 bg-void hover:bg-white/10 text-white font-bold text-xs tracking-wider transition">
-          僅複製本單專屬網址
+          僅複製此票券專屬網址
         </button>
       </div>
     </div>
@@ -575,7 +575,7 @@
 
           <div>
             <label data-i18n="post_seat_label" class="block text-xs font-bold text-zinc-300 mb-1">座位區域 / 排數 *</label>
-            <input type="text" id="postSeat" required placeholder="如：2樓紅2B區 8排 / 特A區"
+            <input type="text" id="postSeat" required placeholder="如：2樓紅2B區 / 8排"
                    class="w-full min-h-[44px] bg-void border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-white" />
           </div>
         </div>
@@ -619,16 +619,16 @@
 
         <div>
           <label data-i18n="post_note_label" class="block text-xs font-bold text-zinc-300 mb-1">補充說明 (取票與聯繫方式)</label>
-          <textarea id="postNote" rows="2" placeholder="如：可約 Messenger 10 秒視訊看拓元訂單；2027/03/01 開放取票後可雙北捷運面交。"
+          <textarea id="postNote" rows="2" placeholder="如：可約 Messenger 確認票券訂單；2027/03/01 開放取票後可雙北捷運面交。"
                     class="w-full bg-void border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-white"></textarea>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end pt-1">
           <div>
-            <label data-i18n="post_pin_label" class="block text-xs font-bold text-zinc-300 mb-1">自設 4 位數管理 PIN 碼 *</label>
+            <label data-i18n="post_pin_label" class="block text-xs font-bold text-zinc-300 mb-1">自設票券管理 4 位數 PIN 碼 *</label>
             <input type="text" id="postPin" maxlength="4" pattern="\d{4}" inputmode="numeric" required placeholder="如：1991（請截圖保存）"
                    class="w-full min-h-[44px] bg-void border border-white/20 px-3 py-2 font-mono text-xs text-white tracking-widest focus:outline-none focus:border-white" />
-            <p data-i18n="post_pin_hint" class="text-[11px] text-amber-300/95 font-medium mt-1.5 leading-relaxed">※ 請務必截圖記下此 4 碼 PIN，日後修改內容、釋出或確認結案皆需使用。</p>
+            <p data-i18n="post_pin_hint" class="text-[11px] text-amber-300/95 font-medium mt-1.5 leading-relaxed">※ 刊登者請務必記下此 4 碼 PIN，日後修改票券資訊、狀態或媒合成功時皆需使用。</p>
           </div>
           <button type="submit" id="postSubmitBtn" data-i18n="post_submit_btn"
                   class="w-full min-h-[44px] bg-white hover:bg-zinc-200 text-void font-bold text-xs sm:text-sm tracking-wider transition">
@@ -791,13 +791,13 @@
         <div data-i18n="msg_safety_title" class="font-bold text-amber-300">【媒合與防詐重要提醒・本平台不涉交易】</div>
         <ul data-i18n="msg_safety_list" class="list-disc list-inside space-y-1 text-[11px] text-amber-200/90 leading-relaxed">
           <li><strong>本平台僅提供社團資訊媒合，完全不經手款項與票券</strong>，後續匯款或面交取票請雙方自行約定。</li>
-          <li>拓元統一於 <strong>2027/03/01 起</strong>才開放 ibon 取票，目前皆無實體紙本票券。</li>
-          <li>私訊後請務必約<strong>「10 秒視訊通話」</strong>親眼核對拓元訂單畫面與本人身分，<strong>切勿在未視訊核對前一次匯出全額！</strong></li>
+          <li>拓元於 <strong>2027/03/01 起</strong>才開放 ibon 取票，目前皆無實體紙本票券。</li>
+          <li>私訊聯絡時，請務必確認票券訂單畫面。</li>
         </ul>
       </div>
 
       <div class="space-y-1.5">
-        <div data-i18n="msg_prefill_label" class="text-xs font-semibold text-zinc-400">已為您準備好打招呼訊息（可點選下方複製傳送）：</div>
+        <div data-i18n="msg_prefill_label" class="text-xs font-semibold text-zinc-400">已為您準備好詢問訊息（可點選下方複製傳送）：</div>
         <div id="prefilledMsgPreview" class="bg-void border border-white/15 p-3 text-xs text-zinc-200 leading-relaxed select-all"></div>
       </div>
 
@@ -809,7 +809,7 @@
 
         <button type="button" id="confirmQueueLockBtn" onclick="confirmQueueOrLockTicket()"
                 class="w-full min-h-[46px] border border-white/25 bg-void hover:bg-white/10 text-white font-bold text-xs sm:text-sm flex items-center justify-center transition">
-          <span id="confirmQueueLockText">步驟 2：我已私訊，將看板標記為「洽談中」</span>
+          <span id="confirmQueueLockText">步驟 2：我已私訊，標記和對方「洽談中」</span>
         </button>
       </div>
     </div>
@@ -875,8 +875,8 @@
           <select id="reportReason" class="w-full min-h-[44px] bg-void border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-400">
             <option value="私下加價轉售（黃牛行為）">私下加價轉售 / 索取額外代購費（黃牛行為）</option>
             <option value="要求綁物 / 強迫購買周邊">要求綁物 / 強迫購買非官方周邊</option>
-            <option value="拒絕視訊對票 / 疑似詐騙">拒絕視訊核對訂單 / 疑似假帳號詐騙</option>
-            <option value="惡意放鳥 / 失聯卡單">惡意放鳥 / 約定後無故失聯</option>
+            <option value="拒絕核對票券 / 疑似冒名或詐騙">拒絕核對票券 / 疑似冒名或詐騙</option>
+            <option value="惡意棄單 / 失聯不回覆">惡意棄單 / 失聯不回覆</option>
           </select>
         </div>
 
@@ -904,33 +904,33 @@
 
         <button type="submit" data-i18n="report_submit_btn"
                 class="w-full min-h-[46px] bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm transition">
-          送出檢舉截圖給板主審核
+          送出檢舉截圖給管理員審核
         </button>
       </form>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 6: 隱藏板主密碼驗證視窗 (Zero-Secret 後端驗證)                    -->
+  <!-- MODAL 6: 隱藏管理員密碼驗證視窗 (Zero-Secret 後端驗證)                    -->
   <!-- ===================================================================== -->
   <div id="adminPasswordModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
     <div class="bg-surface border border-champagne/50 max-w-xs w-full p-6 shadow-2xl space-y-4">
       <div class="text-center space-y-1">
         <div class="font-display text-sm font-bold tracking-wide text-champagne">L'Anemone TB</div>
-        <h3 class="text-base font-bold text-white">板主管理後台驗證</h3>
+        <h3 class="text-base font-bold text-white">管理員後台驗證</h3>
       </div>
 
       <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
-        <input type="password" id="adminPwdInput" required placeholder="請輸入正式管理員密碼"
+        <input type="password" id="adminPwdInput" required placeholder="請輸入管理員密碼"
                class="w-full min-h-[44px] bg-void border border-white/20 px-3.5 py-2 text-center text-sm text-white focus:outline-none focus:border-champagne" />
         <div class="grid grid-cols-2 gap-2">
+          <button type="submit" id="adminLoginSubmitBtn"
+                  class="min-h-[42px] bg-champagne hover:bg-amber-300 text-xs font-bold text-void">
+            確認
+          </button>
           <button type="button" onclick="closeModal('adminPasswordModal')"
                   class="min-h-[42px] border border-white/15 bg-void text-xs font-bold text-zinc-400 hover:text-white">
             取消
-          </button>
-          <button type="submit" id="adminLoginSubmitBtn"
-                  class="min-h-[42px] bg-champagne hover:bg-amber-300 text-xs font-bold text-void">
-            確認進入
           </button>
         </div>
       </form>
@@ -938,16 +938,16 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 7: 板主安全治理後台抽屜                                         -->
+  <!-- MODAL 7: 管理員後台                                         -->
   <!-- ===================================================================== -->
   <div id="adminDrawer" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm sm:p-5">
     <div class="bg-surface border-t sm:border border-champagne/40 w-full sm:max-w-4xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div>
           <div class="font-display text-sm font-bold tracking-wide text-champagne">L'Anemone TB</div>
-          <h2 class="text-base sm:text-lg font-bold text-white">L'Anemone TB 板主安全治理後台</h2>
+          <h2 class="text-base sm:text-lg font-bold text-white">L'Anemone TB 管理員後台</h2>
           <p class="text-[11px] text-emerald-400 mt-0.5">
-            ✓ 前台已同步開通「板主・L'Anemone FC」完整已驗證社員權限
+            ✓ 前台已同步開通「管理員・L'Anemone FC」完整已驗證社員權限
           </p>
         </div>
 
@@ -1133,15 +1133,15 @@
         footer_sub: "L'Arc-en-Ciel 歌迷非官方互助求讓換票看板",
         footer_disclaimer: "本平台僅供社團資訊媒合，不涉金流與票券交易・嚴禁加價轉售",
         verify_title: "社團成員身分驗證",
-        verify_desc: "只需輸入您在 <strong class='text-white'>L'Anemone FC</strong> 社團內的 <strong class='text-white'>FB 顯示名稱</strong>，系統將自動比對社團名單並綁定您的個人聯繫帳號，手機操作免切換複製網址。",
-        verify_name_label: "FB 顯示名稱 *",
-        verify_name_placeholder: "例如：hyde 或 寶井秀人",
+        verify_desc: "只需輸入您在 <strong class='text-white'>L'Anemone FC</strong> 社團內的 <strong class='text-white'>FB 顯示名稱</strong>，系統將自動比對社團名單並連結您在社團的個人頁面。",
+        verify_name_label: "FB 顯示名稱 * (大小寫及空白鍵皆需相同)",
+        verify_name_placeholder: "例如：Hyde Jekyll 或 寶井秀人",
         verify_url_label: "FB 個人主頁網址 *",
-        verify_affidavit: "<strong>《社團公約與反黃牛切結》</strong>：本人承諾僅以官方原價（含拓元服務費）讓票或換票，絕不加價、綁物或詐騙；並了解本平台僅作資訊媒合、不涉任何交易責任，若經檢舉加價屬實，同意版主永久除名並移出社團。",
+        verify_affidavit: "<strong>《社團公約與反黃牛切結》</strong>：本人承諾僅以官方原價（含拓元服務費）讓票或換票，絕不加價、綁物、冒名或詐騙；並了解本平台僅作資訊媒合、不涉任何交易責任，若經檢舉加價屬實，同意版主永久除名並退出社團。",
         verify_apply_btn: "我是剛加入社團的新成員，送出補登申請",
         verify_submit_btn: "確認社團資格並開通",
         verify_btn_pill: "社員驗證",
-        admin_btn_pill: "板主已驗證",
+        admin_btn_pill: "管理員已驗證",
         post_modal_title: "刊登票務互助資訊",
         post_mode_label: "想刊登哪一種需求？ *",
         post_qty_label: "張數 (單筆上限 4 張) *",
@@ -1152,13 +1152,13 @@
         post_total_title: "系統鎖定原價總金額上限",
         post_total_sub: "票面原價 ＋ 每張拓元服務費 NT$200",
         post_note_label: "補充說明 (取票與聯繫方式)",
-        post_pin_label: "自設 4 位數管理 PIN 碼 *",
-        post_pin_hint: "※ 請務必截圖記下此 4 碼 PIN，日後修改內容、釋出或確認結案皆需使用。",
+        post_pin_label: "自設票券管理 4 位數 PIN 碼 *",
+        post_pin_hint: "※ 刊登者請務必記下此 4 碼 PIN，日後修改票券資訊、狀態或媒合成功時皆需使用。",
         post_submit_btn: "送出並刊登至看板",
         msg_modal_title: "前往 Messenger 私訊聯繫",
         msg_safety_title: "【媒合與防詐重要提醒・本平台不涉交易】",
-        msg_safety_list: "<li><strong>本平台僅提供社團資訊媒合，完全不經手款項與票券</strong>，後續匯款或面交取票請雙方自行約定。</li><li>拓元統一於 <strong>2027/03/01 起</strong>才開放 ibon 取票，目前皆無實體紙本票券。</li><li>私訊後請務必約<strong>「10 秒視訊通話」</strong>親眼核對拓元訂單畫面與本人身分，<strong>切勿在未視訊核對前一次匯出全額！</strong></li>",
-        msg_prefill_label: "已為您準備好打招呼訊息（可點選下方複製傳送）：",
+        msg_safety_list: "<li><strong>本平台僅提供社團資訊媒合，完全不經手款項與票券</strong>，後續匯款或面交取票請雙方自行約定。</li><li>拓元於 <strong>2027/03/01 起</strong>才開放 ibon 取票，目前皆無實體紙本票券。</li><li>私訊聯絡時，請務必確認票券訂單畫面。</li>",
+        msg_prefill_label: "已為您準備好詢問訊息（可點選下方複製傳送）：",
         msg_step1_btn: "步驟 1：開啟 Messenger 傳送私訊",
         seller_modal_title: "更新此筆票券狀態",
         seller_pin_label: "請輸入刊登時自設的 4 位數 PIN 碼 *",
@@ -1168,25 +1168,25 @@
         report_reason_label: "違規情況 *",
         report_detail_label: "經過說明 *",
         report_img_label: "上傳 Messenger 對話截圖 *",
-        report_submit_btn: "送出檢舉截圖給板主審核",
+        report_submit_btn: "送出檢舉截圖給管理員審核",
         card_unlock_btn: "驗證社團資格後解鎖聯繫",
         card_matched_box: "已順利媒合（對象：{buyer}）",
-        card_pending_confirm_box: "已媒合（待賣家確認 / 24h自動結案）",
+        card_pending_confirm_box: "已媒合（待賣家確認 / 24h自動結單）",
         card_buyer_report_done_btn: "買家回報：我已與對方完成媒合",
-        card_contact_btn: "一鍵聯繫並標記洽談中",
-        card_wish_btn: "我有票！Messenger 私訊",
+        card_contact_btn: "聯繫對方並標記洽談中",
+        card_wish_btn: "讓票超人請 Messenger 私訊我",
         card_seller_btn: "更新狀態",
         card_edit_btn: "修改內容",
-        card_copy_link_btn: "[ 複製本單連結 ]",
+        card_copy_link_btn: "[ 複製票券連結 ]",
         card_copy_fb_btn: "複製社團轉貼格式",
         card_report_btn: "檢舉",
         card_poster: "刊登者：",
         card_masked: "*** (驗證後顯示)",
         card_price_label: "原價＋服務費",
         card_wish_budget: "徵求票價預算",
-        card_want_prefix: "欲換：",
+        card_want_prefix: "想交換：",
         card_countdown: "剩餘 {time} 釋出",
-        card_autofinal_countdown: "剩餘 {time} 自動結案",
+        card_autofinal_countdown: "剩餘 {time} 自動結單",
         empty_board: "目前沒有符合篩選條件的票務資訊",
         loading_board: "正在同步 L'Anemone TB 最新看板資料..."
       },
@@ -1215,7 +1215,7 @@
         verify_title: "メンバー本人確認",
         verify_desc: "<strong class='text-white'>L'Anemone FC</strong> グループにご参加中の <strong class='text-white'>Facebook表示名</strong> をご入力ください。システムが自動的にメンバーリストと照合し、連絡先アカウントを紐付けます。",
         verify_name_label: "Facebook 表示名 *",
-        verify_name_placeholder: "例：hyde または 宝井秀人",
+        verify_name_placeholder: "例：Hyde Jekyll または 宝井秀人",
         verify_url_label: "Facebook プロフィールURL *",
         verify_affidavit: "<strong>【転売禁止・利用規約への同意】</strong>定価（公式手数料含む）での譲渡・交換のみを行い、上乗せ転売や詐欺行為を一切行わないことを誓約します。また、当サイトはマッチングの場のみを提供し取引の責任を負わないことに同意します。",
         verify_apply_btn: "新規参加メンバーの方はこちら（追加登録申請）",
@@ -1295,7 +1295,7 @@
         verify_title: "L'Anemone FC Member Check",
         verify_desc: "Simply enter your <strong class='text-white'>Facebook Display Name</strong> in <strong class='text-white'>L'Anemone FC</strong>. The system will automatically match your member record and link your profile.",
         verify_name_label: "Facebook Display Name *",
-        verify_name_placeholder: "e.g. hyde or Hideto Takarai",
+        verify_name_placeholder: "e.g. Hyde Jekyll or Hideto Takarai",
         verify_url_label: "Facebook Profile URL *",
         verify_affidavit: "<strong>[Anti-Scalping & Community Pledge]</strong> I pledge to transfer or swap tickets strictly at official face value (+ NT$200 fee). I understand this platform only facilitates introductions and does not handle transactions.",
         verify_apply_btn: "Just joined the FB group? Request manual whitelist",
@@ -1443,7 +1443,7 @@
         const adminToken = sessionStorage.getItem(SESSION_ADMIN_TOKEN_KEY);
         if (adminToken) {
           currentUser = {
-            name: "板主・L'Anemone FC",
+            name: "管理員・L'Anemone FC",
             fbUrl: "https://www.facebook.com/LAnemoneFC",
             isAdmin: true,
             verified: true,
@@ -1599,7 +1599,7 @@
 
         sessionStorage.setItem(SESSION_ADMIN_TOKEN_KEY, res.adminToken);
         currentUser = {
-          name: "板主・L'Anemone FC",
+          name: "管理員・L'Anemone FC",
           fbUrl: "https://www.facebook.com/LAnemoneFC",
           isAdmin: true,
           verified: true,
@@ -1610,7 +1610,7 @@
         renderMemberStatusPill();
         renderTickets();
         await openAdminDrawerDirect();
-        showToast("✓ 已開通板主後台與完整前台社員權限");
+        showToast("✓ 已開通管理員後台與完整前台社員權限");
       } catch (err) {
         showToast('驗證連線失敗：' + err.message);
       } finally {
@@ -1755,7 +1755,7 @@
         closeModal('verifyModal');
         renderMemberStatusPill();
         renderTickets();
-        showToast(`✓ 驗證通過！已自動綁定您的社團帳號（${res.member.fbName}）`);
+        showToast(`✓ 驗證通過！已連結您的社團帳號（${res.member.fbName}）`);
       } catch (err) {
         errText.textContent = '連線驗證失敗：' + err.message;
         errBox.classList.remove('hidden');
@@ -1776,7 +1776,7 @@
       }
       if (!fbUrl || !/^https?:\/\/(www\.|m\.)?facebook\.com\//i.test(fbUrl)) {
         disambigBox.classList.remove('hidden');
-        document.getElementById('verifyDisambiguateHint').textContent = '請填入正確的 FB 個人主頁網址（https://www.facebook.com/groups/725970700920921/user/您的ID），方便板主核對後開通：';
+        document.getElementById('verifyDisambiguateHint').textContent = '請填入正確的 FB 個人主頁網址（https://www.facebook.com/groups/725970700920921/user/您的ID），方便管理員核對後開通：';
         document.getElementById('verifyUrlInput').focus();
         showToast('請補填正確的 FB 個人主頁網址後再送出申請');
         return;
@@ -1793,7 +1793,7 @@
           return;
         }
         closeModal('verifyModal');
-        showToast(res.message || '已送出補登申請，待板主確認後即可使用');
+        showToast(res.message || '已送出補登申請，待管理員確認後即可使用');
       } catch (err) {
         showToast('送出申請失敗：' + err.message);
       }
@@ -1905,7 +1905,7 @@
       grid.innerHTML = filtered.map(ticket => {
         const typeKey = String(ticket.type || 'sell').toLowerCase();
         const rawStatus = String(ticket.status || 'open').toLowerCase();
-        const totalAmount = Number(ticket.totalPrice) || (Number(ticket.unitPrice) + 200) * Number(ticket.qty);
+        const totalAmount = (Number(ticket.unitPrice) + 200) * Number(ticket.qty);
         const expiresAt = Number(ticket.updatedAt || Date.now()) + MS_24H;
         const isOwnerOrAdmin = Boolean(
           isVerifiedUser && (
@@ -2010,15 +2010,66 @@
             `;
           } else {
             actionButtonsHtml = `
-              <div class="w-full py-2.5 bg-void border border-white/10 text-center text-xs text-zinc-400">
-                ${t('card_matched_box', { buyer: escapeHtml(ticket.negotiator || "L'Anemone FC") })}
+              <div class="space-y-2">
+                <div class="w-full py-2.5 bg-void border border-white/10 text-center text-xs text-zinc-400">
+                  ${t('card_matched_box', { buyer: escapeHtml(ticket.negotiator || "L'Anemone FC") })}
+                </div>
+                ${isOwnerOrAdmin ? `
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" onclick="openSellerActionModal('${ticket.id}')"
+                            class="min-h-[38px] px-1.5 border border-white/25 bg-void hover:border-white text-[11px] font-bold text-white transition truncate">
+                      ${t('card_seller_btn')}
+                    </button>
+                    <button type="button" onclick="openReportModal('${ticket.id}')"
+                            class="min-h-[38px] px-1.5 border border-rose-500/30 bg-rose-950/20 hover:bg-rose-600 text-[11px] font-semibold text-rose-300 hover:text-white transition truncate">
+                      ${t('card_report_btn')}
+                    </button>
+                  </div>
+                ` : ''}
               </div>
             `;
           }
         } else {
           const contactLabel = typeKey === 'wish' ? t('card_wish_btn') : t('card_contact_btn');
 
-          const buyerDoneBtnHtml = rawStatus === 'negotiating' ? `
+          const isSelfPost = Boolean(
+            isVerifiedUser && !currentUser.isAdmin && (
+              (ticket.posterUrl && currentUser.fbUrl && String(ticket.posterUrl).trim() === String(currentUser.fbUrl).trim()) ||
+              (ticket.posterName && currentUser.name && String(ticket.posterName).trim() === String(currentUser.name).trim())
+            )
+          );
+
+          const isCurrentNegotiator = Boolean(
+            rawStatus === 'negotiating' && !isSelfPost && (
+              currentUser.isAdmin ||
+              (ticket.negotiatorUrl && currentUser.fbUrl && String(ticket.negotiatorUrl).trim() === String(currentUser.fbUrl).trim()) ||
+              (ticket.negotiator && currentUser.name && String(ticket.negotiator).trim() === String(currentUser.name).trim())
+            )
+          );
+
+          let contactBtnHtml = '';
+          if (rawStatus === 'negotiating') {
+            contactBtnHtml = `
+              <div class="w-full py-2.5 px-2 bg-void border border-amber-400/40 text-center text-xs font-bold text-amber-300">
+                目前票券有人洽談中（若媒合失敗將釋出）
+              </div>
+            `;
+          } else if (isSelfPost) {
+            contactBtnHtml = `
+              <div class="w-full py-2.5 px-2 bg-void border border-white/15 text-center text-xs font-semibold text-zinc-400">
+                這是您刊登的票券（開放其他社員聯繫中）
+              </div>
+            `;
+          } else {
+            contactBtnHtml = `
+              <button type="button" onclick="openMessengerGuide('${ticket.id}')"
+                      class="w-full min-h-[44px] bg-white hover:bg-zinc-200 text-void text-xs font-bold tracking-wider transition flex items-center justify-center">
+                <span>${contactLabel}</span>
+              </button>
+            `;
+          }
+
+          const buyerDoneBtnHtml = isCurrentNegotiator ? `
             <button type="button" onclick="buyerReportDealCompleted('${ticket.id}')"
                     class="w-full min-h-[42px] border border-emerald-400/50 bg-emerald-950/35 hover:bg-emerald-500 hover:text-void text-emerald-300 text-xs font-bold tracking-wider transition flex items-center justify-center">
               <span>${t('card_buyer_report_done_btn')}</span>
@@ -2027,10 +2078,7 @@
 
           actionButtonsHtml = `
             <div class="space-y-2">
-              <button type="button" onclick="openMessengerGuide('${ticket.id}')"
-                      class="w-full min-h-[44px] bg-white hover:bg-zinc-200 text-void text-xs font-bold tracking-wider transition flex items-center justify-center">
-                <span>${contactLabel}</span>
-              </button>
+              ${contactBtnHtml}
               ${buyerDoneBtnHtml}
               ${isOwnerOrAdmin ? `
                 <div class="grid grid-cols-3 gap-1.5">
@@ -2127,6 +2175,13 @@
       const priceSummary = document.getElementById('priceSummaryBox');
       const dateLabel = document.getElementById('postDateLabel');
       const priceLabel = document.getElementById('postPriceLabel');
+      const seatInput = document.getElementById('postSeat');
+       if (seatInput) {
+         seatInput.required = (mode !== 'wish');
+         seatInput.placeholder = mode === 'wish'
+           ? (currentLang === 'ja' ? '例：全席種相談可 / 1階スタンド希望' : (currentLang === 'en' ? 'e.g. Any section / Lower tier' : '如：全區皆可 / 希望特區或1樓看台'))
+           : (currentLang === 'ja' ? '例：2階紅2Bエリア / 8列' : (currentLang === 'en' ? 'e.g. Sec Red 2B / Row 8' : '如：2樓紅2B區 / 8排'));
+       }
 
       if (mode === 'swap') {
         swapBox.classList.remove('hidden');
@@ -2173,7 +2228,7 @@
 
       const submitBtn = document.getElementById('postSubmitBtn');
       submitBtn.disabled = true;
-      submitBtn.textContent = '寫入看板中...';
+      submitBtn.textContent = '發佈中...';
 
       try {
         const res = await apiPost({
@@ -2204,7 +2259,7 @@
         if (res.id) {
           openShareSnippetModal(res.id, true);
         }
-        showToast(`✓ 已成功刊登單號 #${res.id}！`);
+        showToast(`✓ 已成功刊登票號 #${res.id}！`);
       } catch (err) {
         showToast('刊登失敗：' + err.message);
       } finally {
@@ -2214,7 +2269,7 @@
     }
 
     // =========================================================================
-    // 7. 專屬本單連結 (?id=LA-xxx) + 社團轉貼格式化文案 + PIN 碼修改內容
+    // 7. 專屬此票券連結 (?id=LA-xxx) + 社團轉貼格式化文案 + PIN 碼修改內容
     // =========================================================================
     function buildTicketDirectUrl(ticketId) {
       const url = new URL(getBoardBaseUrl());
@@ -2227,7 +2282,7 @@
       copyTextToClipboard(directUrl);
       highlightedTicketId = ticketId;
       renderTickets();
-      showToast(`✓ 已複製 #${ticketId} 專屬直達網址（貼給朋友點開會直接定位此單）`);
+      showToast(`✓ 已複製 #${ticketId} 專屬直達網址（會直接黃框標註）`);
     }
 
     function openShareSnippetModal(ticketId, isJustPublished = false) {
@@ -2237,12 +2292,12 @@
 
       const directUrl = buildTicketDirectUrl(ticketId);
       const typeKey = String(ticket.type).toLowerCase();
-      const total = Number(ticket.totalPrice) || (Number(ticket.unitPrice) + 200) * Number(ticket.qty);
+      const total = (Number(ticket.unitPrice) + 200) * Number(ticket.qty);
       const modeTitle = typeKey === 'sell' ? '原價讓票' : (typeKey === 'swap' ? '以票換票' : '求票許願');
       const priceLine = typeKey === 'wish'
         ? `徵求預算：NT$ ${Number(ticket.unitPrice).toLocaleString()} × ${ticket.qty} 張`
         : (typeKey === 'swap'
-          ? `持有票價：NT$ ${Number(ticket.unitPrice).toLocaleString()} × ${ticket.qty} 張（欲換：${ticket.swapTarget || '私訊討論'}）`
+          ? `持有票價：NT$ ${Number(ticket.unitPrice).toLocaleString()} × ${ticket.qty} 張（想交換：${ticket.swapTarget || '私訊討論'}）`
           : `原價＋服務費：NT$ ${total.toLocaleString()}（共 ${ticket.qty} 張）`);
 
       const formattedText = [
@@ -2287,6 +2342,11 @@
       document.getElementById('editQty').value = String(ticket.qty);
       document.getElementById('editSeat').value = ticket.seat;
       document.getElementById('editNote').value = ticket.note || '';
+      if (typeKey === 'swap' && ticket.swapTarget) {
+        const parts = String(ticket.swapTarget).split('・NT$ ');
+        if (parts[0]) document.getElementById('editSwapWantDate').value = parts[0];
+        if (parts[1]) document.getElementById('editSwapWantPrice').value = parts[1];
+      }
 
       const pinInput = document.getElementById('editPinInput');
       const pinGroup = document.getElementById('editPinInputGroup');
@@ -2401,7 +2461,7 @@
 
       activeTicketIdForMessenger = ticketId;
       const typeKey = String(ticket.type || 'sell').toLowerCase();
-      const total = Number(ticket.totalPrice) || (Number(ticket.unitPrice) + 200) * Number(ticket.qty);
+      const total = (Number(ticket.unitPrice) + 200) * Number(ticket.qty);
       const directUrl = buildTicketDirectUrl(ticket.id);
 
       let msg = '';
@@ -2424,13 +2484,13 @@
           msg = `Hi! I saw your ticket request on L'Anemone TB for L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI (${ticket.date} x${ticket.qty}, #${ticket.id}). I have extra tickets at face value if you're still looking!\n${reminderEn}`;
         }
       } else {
-        const reminderZh = `（完成媒合後，請記得回 L'Anemone TB 互助板將單號 #${ticket.id} 標記為「已媒合」，避免其他虹飯重複私訊喔：${directUrl}）`;
+        const reminderZh = `（完成媒合後，請記得回 L'Anemone TB 互助板將票號 #${ticket.id} 標記為「已媒合」，避免其他虹飯重複私訊喔：${directUrl}）`;
         if (typeKey === 'sell') {
-          msg = `嗨您好！我在 L'Anemone TB 互助看板看到您讓出的「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」（${ticket.date} ${ticket.seat} ${ticket.qty}張 / 原價含服務費 NT$${total.toLocaleString()}，單號 #${ticket.id}），請問還有嗎？方便約時間在 Messenger 用 10 秒視訊確認一下拓元訂單嗎？謝謝您！\n${reminderZh}`;
+          msg = `您好！我在 L'Anemone TB 互助看板看到您讓出的「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」（${ticket.date} ${ticket.seat} ${ticket.qty}張 / 原價含服務費 NT$${total.toLocaleString()}，票號 #${ticket.id}），請問還有嗎？方便約時間在 Messenger 確認一下票券訂單畫面嗎？謝謝您！\n${reminderZh}`;
         } else if (typeKey === 'swap') {
-          msg = `嗨您好！我在 L'Anemone TB 互助看板看到您的「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」換票單（持有 ${ticket.date} ${ticket.seat} ${ticket.qty}張，單號 #${ticket.id}），想跟您聊聊換票細節並約視訊對訂單！\n${reminderZh}`;
+          msg = `您好！我在 L'Anemone TB 互助看板看到您的「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」換票需求（持有 ${ticket.date} ${ticket.seat} ${ticket.qty}張，票號 #${ticket.id}），想跟您聊聊換票細節並核對票券訂單！\n${reminderZh}`;
         } else {
-          msg = `嗨您好！我在 L'Anemone TB 互助看板看到您在求「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」（${ticket.date} ${ticket.qty}張，單號 #${ticket.id}），我這邊剛好有多票可以原價讓出，方便私訊聊聊並約視訊對訂單嗎？\n${reminderZh}`;
+          msg = `您好！我在 L'Anemone TB 互助看板看到您在求「L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI」（${ticket.date} ${ticket.qty}張，票號 #${ticket.id}），我這邊剛好有多票可以原價讓出，方便私訊聊聊嗎？\n${reminderZh}`;
         }
       }
 
@@ -2456,7 +2516,7 @@
         ? 'ステップ2：連絡済みとして「相談中」にする'
         : (currentLang === 'en'
           ? 'Step 2: Mark as "In Talks" (24h hold)'
-          : '步驟 2：我已私訊，將看板標記為「洽談中」');
+          : '步驟 2：我已私訊，標記和對方「洽談中」');
 
       openModal('messengerGuideModal');
     }
@@ -2467,6 +2527,36 @@
       if (!currentUser || !currentUser.verified) {
         openVerifyModal();
         return;
+      }
+      const isSelfPost = !currentUser.isAdmin && (
+        (ticket.posterUrl && currentUser.fbUrl && String(ticket.posterUrl).trim() === String(currentUser.fbUrl).trim()) ||
+        (ticket.posterName && currentUser.name && String(ticket.posterName).trim() === String(currentUser.name).trim())
+      );
+      if (isSelfPost) {
+        showToast('無法對自己刊登的票券發起洽談！');
+        closeModal('messengerGuideModal');
+        return;
+      }
+
+      if (getNormalizedStatus(ticket.status) === 'negotiating' && !currentUser.isAdmin) {
+        showToast('此筆票券目前已有其他社員正在洽談中，請稍候或挑選其他場次！');
+        closeModal('messengerGuideModal');
+        return;
+      }
+
+      if (!currentUser.isAdmin) {
+        const myActiveNegoCount = boardTickets.filter(tkt =>
+          getNormalizedStatus(tkt.status) === 'negotiating' &&
+          (
+            (tkt.negotiatorUrl && currentUser.fbUrl && String(tkt.negotiatorUrl).trim() === String(currentUser.fbUrl).trim()) ||
+            (tkt.negotiator && currentUser.name && String(tkt.negotiator).trim() === String(currentUser.name).trim())
+          )
+        ).length;
+
+        if (myActiveNegoCount >= 2) {
+          showToast('每位社員同時最多只能標記 2 筆「洽談中」，請先完成或釋出現有洽談！');
+          return;
+        }
       }
 
       try {
@@ -2509,7 +2599,7 @@
           return;
         }
         await fetchPublicTickets(false);
-        showToast('✓ 已回報完成媒合！系統已暫停開放（若賣家未操作將於 24 小時後自動結案）');
+        showToast('✓ 已回報完成媒合！系統已暫停開放（若賣家未操作將於 24 小時後自動結單）');
       } catch (err) {
         showToast('回報失敗：' + err.message);
       }
@@ -2537,7 +2627,7 @@
         ? `<br/><span class="text-amber-300">※ 買家已回報完成媒合，請輸入 PIN 碼最終確認，或取消媒合/恢復開放中。</span>`
         : '';
       document.getElementById('sellerActionDesc').innerHTML = `
-        單號 <strong>#${escapeHtml(ticket.id)}</strong>（${escapeHtml(ticket.date)} ${escapeHtml(ticket.seat)}）<br/>
+        票號 <strong>#${escapeHtml(ticket.id)}</strong>（${escapeHtml(ticket.date)} ${escapeHtml(ticket.seat)}）<br/>
         目前洽談對象：<strong>${escapeHtml(ticket.negotiator || '尚未指定對象')}</strong>${pendingNote}
       `;
       openModal('sellerActionModal');
@@ -2570,11 +2660,11 @@
         closeModal('sellerActionModal');
         await fetchPublicTickets(false);
         if (actionType === 'sellerConfirmMatch') {
-          showToast(`✓ 單號 #${ticket.id} 已最終確認為「已媒合」！`);
+          showToast(`✓ 票號 #${ticket.id} 已最終確認為「已媒合」！`);
         } else if (actionType === 'reopen') {
-          showToast(`✓ 單號 #${ticket.id} 已恢復為「開放中」！`);
+          showToast(`✓ 票號 #${ticket.id} 已恢復為「開放中」！`);
         } else {
-          showToast(`已刪除單號 #${ticket.id}`);
+          showToast(`已刪除票號 #${ticket.id}`);
         }
       } catch (err) {
         showToast('更新狀態失敗：' + err.message);
@@ -2594,8 +2684,8 @@
       document.getElementById('reportScreenshotInput').value = '';
       document.getElementById('compressedPreviewBox').classList.add('hidden');
       document.getElementById('reportTargetInfo').innerHTML = `
-        檢舉對象：<strong>${escapeHtml(ticket.posterName)}</strong>（單號 #${escapeHtml(ticket.id)}）<br/>
-        <span class="text-rose-300">※ 經板主審核屬實，將立即下架貼文並從 L'Anemone FC 白名單永久除名！</span>
+        檢舉對象：<strong>${escapeHtml(ticket.posterName)}</strong>（票號 #${escapeHtml(ticket.id)}）<br/>
+        <span class="text-rose-300">※ 經管理員審核屬實，將立即下架並強制退出 L'Anemone FC 社團永久除名！</span>
       `;
       openModal('reportModal');
     }
@@ -2657,14 +2747,14 @@
         }
 
         closeModal('reportModal');
-        showToast('✓ 檢舉截圖已送交板主審核中心！');
+        showToast('✓ 檢舉截圖已送交管理員審核中心！');
       } catch (err) {
         showToast('送出檢舉失敗：' + err.message);
       }
     }
 
     // =========================================================================
-    // 11. 板主治理後台邏輯 (串接 Google Apps Script 後端)
+    // 11. 管理員治理後台邏輯 (串接 Google Apps Script 後端)
     // =========================================================================
     function switchAdminTab(tab) {
       document.querySelectorAll('.admin-tab').forEach(btn => {

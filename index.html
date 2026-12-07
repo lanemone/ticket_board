@@ -2182,13 +2182,23 @@
         const rawStatus = String(ticket.status || 'open').toLowerCase();
         const totalAmount = (Number(ticket.unitPrice) + 200) * Number(ticket.qty);
         const expiresAt = Number(ticket.updatedAt || Date.now()) + MS_24H;
-        const isOwnerOrAdmin = Boolean(
-          isVerifiedUser && (
-            currentUser.isAdmin ||
+
+        const isSelfPost = Boolean(
+          isVerifiedUser && !currentUser.isAdmin && (
             (ticket.posterUrl && currentUser.fbUrl && String(ticket.posterUrl).trim() === String(currentUser.fbUrl).trim()) ||
             (ticket.posterName && currentUser.name && String(ticket.posterName).trim() === String(currentUser.name).trim())
           )
         );
+
+        const isOwnerOrAdmin = Boolean(
+          isVerifiedUser && (
+            currentUser.isAdmin ||
+            isSelfPost
+          )
+        );
+
+        // 僅當自己是一般社員且為本人刊登時隱藏檢舉按鈕；管理員或瀏覽他人貼文則顯示檢舉
+        const showReportBtn = Boolean(!isSelfPost);
 
         let typeBadge = '';
         if (typeKey === 'sell') {
@@ -2245,7 +2255,6 @@
           </div>
         `;
 
-        // 依據語系自動顯示後端翻譯的備註內容（若無譯文則顯示原文）
         const displayNote = currentLang === 'ja'
           ? (ticket.noteJa || ticket.note || '')
           : (currentLang === 'en' ? (ticket.noteEn || ticket.note || '') : (ticket.note || ''));
@@ -2266,7 +2275,7 @@
                   ${t('card_pending_confirm_box')}
                 </div>
                 ${isOwnerOrAdmin ? `
-                  <div class="grid grid-cols-3 gap-1.5">
+                  <div class="grid ${showReportBtn ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5">
                     <button type="button" onclick="openEditPostModal('${ticket.id}')"
                             class="min-h-[38px] px-1.5 border border-white/15 bg-void hover:border-white/40 text-[11px] font-semibold text-zinc-300 transition truncate">
                       ${t('card_edit_btn')}
@@ -2275,17 +2284,19 @@
                             class="min-h-[38px] px-1.5 border border-white/25 bg-void hover:border-white text-[11px] font-bold text-white transition truncate">
                       ${t('card_seller_btn')}
                     </button>
-                    <button type="button" onclick="openReportModal('${ticket.id}')"
-                            class="min-h-[38px] px-1.5 border border-rose-500/30 bg-rose-950/20 hover:bg-rose-600 text-[11px] font-semibold text-rose-300 hover:text-white transition truncate">
-                      ${t('card_report_btn')}
-                    </button>
+                    ${showReportBtn ? `
+                      <button type="button" onclick="openReportModal('${ticket.id}')"
+                              class="min-h-[38px] px-1.5 border border-rose-500/30 bg-rose-950/20 hover:bg-rose-600 text-[11px] font-semibold text-rose-300 hover:text-white transition truncate">
+                        ${t('card_report_btn')}
+                      </button>
+                    ` : ''}
                   </div>
-                ` : `
+                ` : (showReportBtn ? `
                   <button type="button" onclick="openReportModal('${ticket.id}')"
                           class="w-full min-h-[38px] px-2 border border-rose-500/30 bg-rose-950/20 hover:bg-rose-600 text-[11px] font-semibold text-rose-300 hover:text-white transition">
                     ${t('card_report_btn')}
                   </button>
-                `}
+                ` : '')}
               </div>
             `;
           } else {
@@ -2295,15 +2306,17 @@
                   ${t('card_matched_box', { buyer: escapeHtml(ticket.negotiator || "L'Anemone FC") })}
                 </div>
                 ${isOwnerOrAdmin ? `
-                  <div class="grid grid-cols-2 gap-1.5">
+                  <div class="grid ${showReportBtn ? 'grid-cols-2' : 'grid-cols-1'} gap-1.5">
                     <button type="button" onclick="openSellerActionModal('${ticket.id}')"
                             class="min-h-[38px] px-1.5 border border-white/25 bg-void hover:border-white text-[11px] font-bold text-white transition truncate">
                       ${t('card_seller_btn')}
                     </button>
-                    <button type="button" onclick="openReportModal('${ticket.id}')"
-                            class="min-h-[38px] px-1.5 border border-rose-500/30 bg-rose-950/20 hover:bg-rose-600 text-[11px] font-semibold text-rose-300 hover:text-white transition truncate">
-                      ${t('card_report_btn')}
-                    </button>
+                    ${showReportBtn ? `
+                      <button type="button" onclick="openReportModal('${ticket.id}')"
+                              class="min-h-[38px] px-1.5 border border-rose-500/30 bg-rose-950/20 hover:bg-rose-600 text-[11px] font-semibold text-rose-300 hover:text-white transition truncate">
+                        ${t('card_report_btn')}
+                      </button>
+                    ` : ''}
                   </div>
                 ` : ''}
               </div>
@@ -2311,13 +2324,6 @@
           }
         } else {
           const contactLabel = typeKey === 'wish' ? t('card_wish_btn') : t('card_contact_btn');
-
-          const isSelfPost = Boolean(
-            isVerifiedUser && !currentUser.isAdmin && (
-              (ticket.posterUrl && currentUser.fbUrl && String(ticket.posterUrl).trim() === String(currentUser.fbUrl).trim()) ||
-              (ticket.posterName && currentUser.name && String(ticket.posterName).trim() === String(currentUser.name).trim())
-            )
-          );
 
           const isCurrentNegotiator = Boolean(
             rawStatus === 'negotiating' && !isSelfPost && (
@@ -2361,7 +2367,7 @@
               ${contactBtnHtml}
               ${buyerDoneBtnHtml}
               ${isOwnerOrAdmin ? `
-                <div class="grid grid-cols-3 gap-1.5">
+                <div class="grid ${showReportBtn ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5">
                   <button type="button" onclick="openEditPostModal('${ticket.id}')"
                           class="min-h-[38px] px-1.5 border border-white/15 bg-void hover:border-white/40 text-[11px] font-semibold text-zinc-300 transition truncate">
                     ${t('card_edit_btn')}
@@ -2370,17 +2376,19 @@
                           class="min-h-[38px] px-1.5 border border-white/25 bg-void hover:border-white text-[11px] font-bold text-white transition truncate">
                     ${t('card_seller_btn')}
                   </button>
-                  <button type="button" onclick="openReportModal('${ticket.id}')"
-                          class="min-h-[38px] px-1.5 border border-rose-500/30 bg-rose-950/20 hover:bg-rose-600 text-[11px] font-semibold text-rose-300 hover:text-white transition truncate">
-                    ${t('card_report_btn')}
-                  </button>
+                  ${showReportBtn ? `
+                    <button type="button" onclick="openReportModal('${ticket.id}')"
+                            class="min-h-[38px] px-1.5 border border-rose-500/30 bg-rose-950/20 hover:bg-rose-600 text-[11px] font-semibold text-rose-300 hover:text-white transition truncate">
+                      ${t('card_report_btn')}
+                    </button>
+                  ` : ''}
                 </div>
-              ` : `
+              ` : (showReportBtn ? `
                 <button type="button" onclick="openReportModal('${ticket.id}')"
                         class="w-full min-h-[38px] px-2 border border-rose-500/30 bg-rose-950/20 hover:bg-rose-600 text-[11px] font-semibold text-rose-300 hover:text-white transition">
                   ${t('card_report_btn')}
                 </button>
-              `}
+              ` : '')}
               <button type="button" onclick="openShareSnippetModal('${ticket.id}', false)"
                       class="w-full min-h-[34px] border border-white/10 bg-void/60 hover:border-white/30 text-[11px] text-zinc-400 hover:text-zinc-200 transition">
                 ${t('card_copy_fb_btn')}

@@ -278,7 +278,7 @@
           <h1 class="font-display text-xl sm:text-3xl font-bold tracking-[0.01em] text-white leading-snug">
             L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI
             <span data-i18n="hero_subtitle" class="block text-zinc-300 font-sans font-semibold text-sm sm:text-lg mt-1.5">
-              社員原價讓票・換票・求票互助板
+              L'Anemone FC 社員原價讓票・換票・求票互助板
             </span>
           </h1>
           <p data-i18n="hero_desc" class="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-2xl">
@@ -489,14 +489,14 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1B: 刊登成功 / 社團轉貼格式化文案與專屬連結複製視窗              -->
+  <!-- MODAL 1B: 刊登成功 / 社群轉貼格式化文案與專屬連結複製視窗              -->
   <!-- ===================================================================== -->
   <div id="shareSnippetModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm sm:p-4">
     <div class="bg-surface border-t sm:border border-white/25 w-full sm:max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <div>
           <div class="font-display text-xs font-bold tracking-wide text-emerald-400">L'Anemone TB</div>
-          <h2 id="shareModalTitle" class="text-base font-bold text-white">刊登完成・社團轉貼文案</h2>
+          <h2 id="shareModalTitle" class="text-base font-bold text-white">刊登完成・社群轉貼文案</h2>
         </div>
         <button type="button" onclick="closeModal('shareSnippetModal')" data-i18n="modal_close_btn" class="px-2.5 py-1.5 text-xs font-bold text-zinc-400 hover:text-white border border-white/15">
           關閉
@@ -504,7 +504,7 @@
       </div>
 
       <p data-i18n="share_modal_desc" class="text-xs text-zinc-300 leading-relaxed">
-        您可以直接複製下方內容轉貼至 <strong class="text-white">L'Anemone FC</strong> 社團，讓其他虹飯點擊專屬連結直接私訊您：
+        您可以直接複製下方內容轉貼至社群、聊天室，讓更多同好看到最新「原價讓、換、求票」狀況，除了增加粉絲互動外，更可減少惡意高價售票風氣：
       </p>
 
       <div class="space-y-1.5">
@@ -516,7 +516,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <button type="button" onclick="copyShareSnippetText()" data-i18n="share_copy_all_btn"
                 class="w-full min-h-[44px] bg-white hover:bg-zinc-200 text-void font-bold text-xs tracking-wider transition">
-          一鍵複製社團轉貼文案
+          一鍵複製社群轉貼文案
         </button>
         <button type="button" onclick="copyShareDirectLinkOnly()" data-i18n="share_copy_url_btn"
                 class="w-full min-h-[44px] border border-white/25 bg-void hover:bg-white/10 text-white font-bold text-xs tracking-wider transition">
@@ -1175,9 +1175,9 @@
         verify_submit_btn: "確認社團資格並開通",
         verify_btn_pill: "社員驗證",
         admin_btn_pill: "管理員已驗證",
-        share_modal_desc: "您可以直接複製下方內容轉貼至 <strong class='text-white'>L'Anemone FC</strong> 社團，讓其他虹飯點擊專屬連結直接私訊您：",
+        share_modal_desc: "您可以直接複製下方內容轉貼至社群、聊天室，讓更多同好看到最新「原價讓、換、求票」狀況，除了增加粉絲互動外，更可減少惡意高價售票風氣：",
         share_modal_label: "轉貼內容（含專屬連結）：",
-        share_copy_all_btn: "一鍵複製社團轉貼文案",
+        share_copy_all_btn: "一鍵複製社群轉貼文案",
         share_copy_url_btn: "僅複製此票券專屬網址",
         post_modal_title: "刊登票務互助資訊",
         post_mode_label: "想刊登哪一種需求？ *",
@@ -1235,7 +1235,7 @@
         card_seller_btn: "更新狀態",
         card_edit_btn: "修改內容",
         card_copy_link_btn: "[ 複製票券連結 ]",
-        card_copy_fb_btn: "複製社團轉貼格式",
+        card_copy_fb_btn: "複製社群轉貼格式",
         card_report_btn: "檢舉",
         card_poster: "刊登者：",
         card_masked: "*** (驗證後顯示)",
@@ -1269,7 +1269,7 @@
         toast_post_ok: "✓ 已成功刊登票號 #{id}！",
         toast_post_fail: "刊登失敗",
         toast_copy_url_ok: "✓ 已複製 #{id} 專屬直達網址",
-        toast_copy_snippet_ok: "✓ 已複製格式化轉貼文案，可直接貼到 FB 社團集中串！",
+        toast_copy_snippet_ok: "✓ 已複製格式化轉貼文案，可直接貼到社群分享！",
         toast_edit_ok: "✓ 已儲存 #{id} 的修改內容！",
         toast_edit_fail: "修改失敗",
         toast_deeplink_located: "已為您定位專屬票務單 #{id}",
@@ -1295,7 +1295,7 @@
         modal_close_btn: "閉じる",
         logout_btn: "ログアウト",
         hero_schedule: "2027.03.06 (土) – 03.07 (日) ｜ 台北アリーナ Taipei Arena",
-        hero_subtitle: "メンバー限定 定価譲渡・交換・求む掲示板",
+        hero_subtitle: "L'Anemone FC メンバー限定 定価譲渡・交換・求む掲示板",
         hero_desc: "本掲示板は <strong class='text-zinc-200'>L'Anemone FC</strong> メンバー専用の相互扶助ボードです。定価（チケット代＋tixCraft発券手数料 NT$200）での譲渡・交換のみ可能です。2027/03/01のibon発券開始まではオンライン注文段階のため、DM連絡時は必ず注文画面をお互いにご確認ください。",
         stat_open: "募集中",
         stat_nego: "商談中",
@@ -1331,9 +1331,9 @@
         verify_submit_btn: "メンバー資格を確認して利用開始",
         verify_btn_pill: "メンバー認証",
         admin_btn_pill: "管理人認証済",
-        share_modal_desc: "以下の内容をコピーして <strong class='text-white'>L'Anemone FC</strong> グループに投稿すると、他のドエルが専用URLから直接DMできます：",
-        share_modal_label: "グループ投稿用テキスト（専用URL付き）：",
-        share_copy_all_btn: "投稿用テキストをコピー",
+        share_modal_desc: "下の内容をコピーしてコミュニティやチャットに共有すると、最新の「定価譲渡・交換・譲求」状況をより多くのファンに見てもらえます。ファン同士の交流が広がるだけでなく、悪質な高額転売の風潮を減らすことにもつながります：",
+        share_modal_label: "共有用テキスト（専用URL付き）：",
+        share_copy_all_btn: "共有用テキストをコピー",
         share_copy_url_btn: "専用URLのみコピー",
         post_modal_title: "チケット情報を投稿する",
         post_mode_label: "投稿カテゴリーを選択 *",
@@ -1391,7 +1391,7 @@
         card_seller_btn: "ステータス更新",
         card_edit_btn: "内容修正",
         card_copy_link_btn: "[ 専用URLをコピー ]",
-        card_copy_fb_btn: "FB投稿用テキストをコピー",
+        card_copy_fb_btn: "共有用テキストをコピー",
         card_report_btn: "通報",
         card_poster: "投稿者：",
         card_masked: "*** (認証後に表示)",
@@ -1425,7 +1425,7 @@
         toast_post_ok: "✓ 管理番号 #{id} を掲示板に投稿しました！",
         toast_post_fail: "投稿に失敗しました",
         toast_copy_url_ok: "✓ #{id} の専用URLをコピーしました",
-        toast_copy_snippet_ok: "✓ グループ投稿用テキストをコピーしました！",
+        toast_copy_snippet_ok: "✓ 共有用テキストをコピーしました！",
         toast_edit_ok: "✓ #{id} の変更内容を保存しました！",
         toast_edit_fail: "変更の保存に失敗しました",
         toast_deeplink_located: "専用リンクの投稿 #{id} を表示しました",
@@ -1451,7 +1451,7 @@
         modal_close_btn: "Close",
         logout_btn: "Log Out",
         hero_schedule: "2027.03.06 (Sat) – 03.07 (Sun) | Taipei Arena",
-        hero_subtitle: "Fan-to-Fan Face-Value Ticket Board",
+        hero_subtitle: "L'Anemone FC Members Fan-to-Fan Face-Value Ticket Board",
         hero_desc: "Exclusively for <strong class='text-zinc-200'>L'Anemone FC</strong> members. Strictly face-value transfers (Ticket Price + NT$200 tixCraft fee) and fair swaps only. Since ibon ticket pickup begins on 2027/03/01, please verify tixCraft order confirmation screens via Messenger.",
         stat_open: "Available",
         stat_nego: "In Talks",
@@ -1487,9 +1487,9 @@
         verify_submit_btn: "Verify Membership",
         verify_btn_pill: "Verify Member",
         admin_btn_pill: "Admin Verified",
-        share_modal_desc: "Copy the formatted text below and post it in the <strong class='text-white'>L'Anemone FC</strong> Facebook group so fellow fans can message you directly:",
-        share_modal_label: "Group Post Text (with Direct Link):",
-        share_copy_all_btn: "Copy Formatted Group Post",
+        share_modal_desc: "Copy and share the text below to communities or chats so more fans can see the latest face-value sale, trade, and ticket request updates—boosting fan interaction while helping curb scalping:",
+        share_modal_label: "Share Text (with Direct Link):",
+        share_copy_all_btn: "Copy Share Text",
         share_copy_url_btn: "Copy Direct Link Only",
         post_modal_title: "Create Ticket Listing",
         post_mode_label: "Listing Type *",
@@ -1547,7 +1547,7 @@
         card_seller_btn: "Update Status",
         card_edit_btn: "Edit Details",
         card_copy_link_btn: "[ Copy Direct Link ]",
-        card_copy_fb_btn: "Copy FB Group Post Text",
+        card_copy_fb_btn: "Copy Share Text",
         card_report_btn: "Report",
         card_poster: "Posted by: ",
         card_masked: "*** (Verify to view)",
@@ -1581,7 +1581,7 @@
         toast_post_ok: "✓ Listing #{id} published!",
         toast_post_fail: "Failed to publish listing",
         toast_copy_url_ok: "✓ Direct link for #{id} copied",
-        toast_copy_snippet_ok: "✓ Formatted group post copied to clipboard!",
+        toast_copy_snippet_ok: "✓ Formatted share text copied to clipboard!",
         toast_edit_ok: "✓ Changes saved for #{id}!",
         toast_edit_fail: "Failed to save changes",
         toast_deeplink_located: "Located listing #{id}",
@@ -2584,7 +2584,7 @@
     }
 
     // =========================================================================
-    // 7. 專屬此票券連結 (?id=LA-xxx) + 社團轉貼格式化文案 + PIN 碼修改內容
+    // 7. 專屬此票券連結 (?id=LA-xxx) + 社群轉貼格式化文案 + PIN 碼修改內容
     // =========================================================================
     function buildTicketDirectUrl(ticketId) {
       const url = new URL(getBoardBaseUrl());
@@ -2626,8 +2626,8 @@
           `専用リンクから直接連絡・最新状況を確認：${directUrl}`
         ].filter(Boolean).join('\n');
         document.getElementById('shareModalTitle').textContent = isJustPublished
-          ? `投稿完了 (#${ticket.id})・グループ投稿用テキスト`
-          : `#${ticket.id} グループ投稿用テキストをコピー`;
+          ? `投稿完了 (#${ticket.id})・共有用テキスト`
+          : `#${ticket.id} 共有用テキストをコピー`;
       } else if (currentLang === 'en') {
         const modeTitleEn = typeKey === 'sell' ? 'Face-Value Transfer' : (typeKey === 'swap' ? 'Ticket Swap' : 'Looking For');
         const priceLineEn = typeKey === 'wish'
@@ -2644,8 +2644,8 @@
           `Direct link to message & view live status: ${directUrl}`
         ].filter(Boolean).join('\n');
         document.getElementById('shareModalTitle').textContent = isJustPublished
-          ? `Published (#${ticket.id}) — Share to Group`
-          : `Copy Group Post for #${ticket.id}`;
+          ? `Published (#${ticket.id}) — Share to Community`
+          : `Copy Share Text for #${ticket.id}`;
       } else {
         const modeTitle = typeKey === 'sell' ? '原價讓票' : (typeKey === 'swap' ? '以票換票' : '求票許願');
         const priceLine = typeKey === 'wish'
@@ -2664,8 +2664,8 @@
         ].filter(Boolean).join('\n');
 
         document.getElementById('shareModalTitle').textContent = isJustPublished
-          ? `刊登完成 (#${ticket.id})・社團轉貼文案`
-          : `複製 #${ticket.id} 社團轉貼格式`;
+          ? `刊登完成 (#${ticket.id})・社群轉貼文案`
+          : `複製 #${ticket.id} 社群轉貼格式`;
       }
 
       document.getElementById('shareSnippetTextarea').value = formattedText;

@@ -438,8 +438,9 @@
                  class="w-full min-h-[44px] bg-void border border-white/20 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white" />
         </div>
 
-        <label class="flex items-start gap-2.5 p-3 bg-void border border-white/15 cursor-pointer">
-          <input type="checkbox" id="affidavitCheck" required class="mt-0.5 w-4 h-4 accent-white" />
+        <label for="affidavitCheck" class="flex items-start gap-3 p-3.5 bg-void border border-white/15 cursor-pointer select-none active:border-white/40">
+          <input type="checkbox" id="affidavitCheck" required
+                 class="shrink-0 mt-0.5 w-5 h-5 accent-white cursor-pointer" />
           <span data-i18n="verify_affidavit" class="text-[11px] text-zinc-300 leading-relaxed">
             <strong>《社團公約與反黃牛切結》</strong>：本人承諾僅以官方原價（含拓元服務費）讓票或平價換票，絕不加價、綁物或詐騙；並了解本平台僅作資訊媒合、不涉任何交易責任，若經檢舉加價屬實，同意版主永久除名並移出社團。
           </span>
@@ -1678,7 +1679,9 @@
       document.getElementById('verifyErrorBox').classList.add('hidden');
       document.getElementById('applyWhitelistBtn').classList.add('hidden');
       document.getElementById('verifyDisambiguateBox').classList.add('hidden');
-      document.getElementById('verifyUrlInput').required = false;
+      const urlInput = document.getElementById('verifyUrlInput');
+      urlInput.required = false;
+      urlInput.value = '';
       openModal('verifyModal');
     }
 

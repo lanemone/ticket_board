@@ -225,46 +225,81 @@
     }
 
     /* ===================================================================== */
-    /* 右下角 L'Arc~en~Ciel 旋轉黑膠唱片 Spotify 播放器                    */
+    /* 右側垂直置中 CD 視覺 + 中央播放鍵 + 可展開 Spotify 歌單抽屜        */
     /* ===================================================================== */
-    @keyframes vinylSpin {
+    @keyframes cdSpin {
       from { transform: rotate(0deg); }
       to   { transform: rotate(360deg); }
     }
 
-    .vinyl-disc-spinning {
-      animation: vinylSpin 7s linear infinite;
+    .cd-disc-spinning {
+      animation: cdSpin 6.5s linear infinite;
     }
 
-    .vinyl-disc-paused {
-      animation: vinylSpin 7s linear infinite;
+    .cd-disc-paused {
+      animation: cdSpin 6.5s linear infinite;
       animation-play-state: paused;
     }
 
+    /* CD 光碟表面專輯封面 + 彩虹虹光折射光澤 */
+    .cd-rainbow-surface {
+      background-color: #12131c;
+      background-image:
+        radial-gradient(circle at center, rgba(8, 8, 12, 0.35) 0%, rgba(8, 8, 12, 0.08) 42%, rgba(8, 8, 12, 0.36) 100%),
+        conic-gradient(
+          from 45deg,
+          rgba(255, 42, 95, 0.24),
+          rgba(255, 138, 0, 0.18),
+          rgba(255, 213, 0, 0.16),
+          rgba(0, 210, 133, 0.20),
+          rgba(0, 149, 255, 0.24),
+          rgba(138, 43, 226, 0.24),
+          rgba(255, 42, 95, 0.24)
+        );
+    }
+
+    .cd-cover-artwork {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+
+    /* 固定在畫面右下角（手機版高於底部固定列與 TOP 鍵），不滑動收合 */
     #larc-vinyl-dock {
       position: fixed;
-      right: 1rem;
-      bottom: calc(5.1rem + env(safe-area-inset-bottom));
+      right: 0.25rem;
+      bottom: calc(5.75rem + env(safe-area-inset-bottom));
       z-index: 45;
     }
 
     @media (min-width: 768px) {
       #larc-vinyl-dock {
-        right: 1.5rem;
+        right: 1rem;
         bottom: 1.5rem;
       }
     }
 
-    /* 隱藏的 Spotify 官方 IFrame API 容器（僅負責合法音訊串流輸出） */
-    #spotify-hidden-host {
+    /* 展開的 Spotify 官方清單抽屜，位於右下角 CD 上方，收合狀態不佔版面 */
+    #spotify-embed-drawer {
       position: fixed;
-      width: 1px;
-      height: 1px;
-      left: -9999px;
-      bottom: 0;
-      opacity: 0.001;
-      pointer-events: none;
-      overflow: hidden;
+      right: 0.75rem;
+      bottom: calc(11rem + env(safe-area-inset-bottom));
+      z-index: 45;
+      width: min(324px, calc(100vw - 1.5rem));
+      border-radius: 16px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      #spotify-embed-drawer {
+        right: 1.25rem;
+        bottom: 6.85rem;
+        width: 332px;
+      }
     }
   </style>
   <!-- Google Tag Manager -->
@@ -1177,64 +1212,63 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 右下角旋轉黑膠唱片盤 Spotify 音樂播放器 (L'Arc~en~Ciel 精選歌單)       -->
+  <!-- 右側垂直置中 CD 視覺 + 中央播放鍵 + 可展開 Spotify 官方歌單抽屜        -->
   <!-- ===================================================================== -->
-  <div id="spotify-hidden-host" aria-hidden="true">
-    <div id="spotify-embed-iframe"></div>
+  <div id="spotify-embed-drawer" class="hidden bg-surface/95 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl p-2.5 space-y-2">
+    <div class="flex items-center justify-between gap-2 px-1 text-[11px]">
+      <div class="min-w-0 flex-1">
+        <div id="spotifyDrawerTitle" class="font-bold text-white truncate">L'Arc~en~Ciel Playlist</div>
+        <div id="spotifyCurrentTrackBadge" class="hidden text-[10px] text-emerald-300 truncate"></div>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="https://open.spotify.com/playlist/47AdOMXTZnMCZfKVWVh8rp" target="_blank" rel="noopener noreferrer"
+           class="text-[10px] text-emerald-400 hover:underline">Spotify App</a>
+        <button type="button" onclick="toggleSpotifyDrawer(false)" class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-zinc-300 hover:text-white">收合</button>
+      </div>
+    </div>
+    <div id="spotify-iframe-container" style="border-radius:12px; overflow:hidden; min-height:152px;">
+      <div id="spotify-official-embed"></div>
+    </div>
   </div>
 
-  <aside id="larc-vinyl-dock" aria-label="L'Arc~en~Ciel Music Player" class="select-none">
-    <div class="flex items-center gap-2.5 bg-surface/90 backdrop-blur-xl border border-white/20 shadow-2xl p-1.5 pr-3 rounded-full transition-all duration-300">
-      <!-- 旋轉黑膠唱片盤按鈕（點擊可展開/收合控制面板） -->
-      <button type="button" id="vinylDiscToggleBtn" onclick="toggleVinylPanel()" title="展開 / 收合音樂播放器"
-              class="relative w-11 h-11 rounded-full shrink-0 flex items-center justify-center focus:outline-none group">
-        <!-- 彩虹微光外圈 -->
-        <span id="vinylPrismRing" class="absolute inset-0 rounded-full larc-prism-line opacity-75 blur-[2px] transition-opacity"></span>
-        <!-- 黑膠唱片本體 -->
+  <aside id="larc-vinyl-dock" aria-label="L'Arc~en~Ciel CD Player" class="select-none pr-2">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+      <button type="button" id="cdPlayerTriggerBtn" onclick="handleCdCenterClick()" title="播放 / 展開 Spotify 歌單"
+              style="width: 64px; height: 64px; min-width: 64px; min-height: 64px; flex-shrink: 0; border-radius: 9999px; position: relative; display: flex; align-items: center; justify-content: center;"
+              class="focus:outline-none group shadow-2xl">
+        <!-- 彩虹光圈 -->
+        <span id="vinylPrismRing"
+              style="position: absolute; inset: -2px; border-radius: 9999px;"
+              class="larc-prism-line opacity-90 blur-[2px] transition-opacity"></span>
+
+        <!-- 旋轉 CD 光碟本體（專輯封面隨 CD 轉動） -->
         <span id="vinylDiscBody"
-              class="vinyl-disc-paused relative w-10 h-10 rounded-full bg-zinc-950 border border-white/25 flex items-center justify-center shadow-inner overflow-hidden">
-          <!-- 唱片同心音軌紋路 -->
-          <span class="absolute inset-1 rounded-full border border-white/10"></span>
-          <span class="absolute inset-2 rounded-full border border-white/10"></span>
-          <!-- 中心彩虹唱片圓標 -->
-          <span class="relative w-4 h-4 rounded-full larc-prism-line flex items-center justify-center">
-            <span class="w-1.5 h-1.5 rounded-full bg-void"></span>
-          </span>
+              style="width: 64px; height: 64px; min-width: 64px; min-height: 64px; border-radius: 9999px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;"
+              class="cd-disc-spinning cd-rainbow-surface border border-white/30 shadow-inner">
+          <img id="cdAlbumCoverImg"
+               src=""
+               alt="Album Cover"
+               class="cd-cover-artwork hidden" />
+          <span id="cdCoverSheen"
+                style="position: absolute; inset: 0; border-radius: 9999px;"
+                class="cd-rainbow-surface opacity-25 pointer-events-none"></span>
+          <!-- 光碟內圈透明資料環（像真實 CD 中心透明圈） -->
+          <span style="position: absolute; inset: 15px; border-radius: 9999px;" class="border border-white/30 pointer-events-none"></span>
+        </span>
+
+        <!-- 固定於 CD 正中央的精巧正圓播放鍵（縮小不擋專輯封面） -->
+        <span id="cdCenterIcon"
+              style="width: 22px; height: 22px; min-width: 22px; min-height: 22px; border-radius: 9999px; position: absolute; z-index: 10; display: flex; align-items: center; justify-content: center;"
+              class="bg-void/80 backdrop-blur-[1px] border border-white/40 text-white shadow-md transition-transform group-hover:scale-110">
+          <span id="vinylPlayPauseBtn" style="font-size: 9px;" class="font-bold leading-none pl-[1px] text-emerald-400">▶</span>
         </span>
       </button>
 
-      <!-- 曲名顯示與播放控制列 -->
-      <div id="vinylControlsBody" class="flex items-center gap-2 min-w-0">
-        <div class="min-w-0 max-w-[132px] sm:max-w-[165px]">
-          <div class="flex items-center gap-1 text-[9px] font-mono tracking-wider text-zinc-400">
-            <span id="vinylStatusDot" class="text-zinc-500">●</span>
-            <span>L'Arc~en~Ciel</span>
-          </div>
-          <div id="vinylTrackTitle" class="text-[11px] font-bold text-white truncate">
-            準備播放彩虹歌單...
-          </div>
-        </div>
-
-        <!-- 上一首 / 播放暫停 / 下一首 / 靜音 按鈕組 -->
-        <div class="flex items-center gap-1 shrink-0">
-          <button type="button" onclick="vinylPrevTrack()" title="上一首"
-                  class="w-7 h-7 rounded-full border border-white/15 bg-void/80 hover:border-white text-zinc-200 hover:text-white flex items-center justify-center text-[10px] font-mono transition">
-            |&lt;
-          </button>
-          <button type="button" id="vinylPlayPauseBtn" onclick="vinylTogglePlay()" title="播放 / 暫停"
-                  class="w-8 h-8 rounded-full bg-white text-void hover:bg-zinc-200 flex items-center justify-center text-[11px] font-bold transition shadow">
-            ▶
-          </button>
-          <button type="button" onclick="vinylNextTrack()" title="下一首"
-                  class="w-7 h-7 rounded-full border border-white/15 bg-void/80 hover:border-white text-zinc-200 hover:text-white flex items-center justify-center text-[10px] font-mono transition">
-            &gt;|
-          </button>
-          <button type="button" id="vinylMuteBtn" onclick="vinylToggleMute()" title="靜音 / 取消靜音"
-                  class="px-2 h-7 rounded-full border border-white/15 bg-void/80 hover:border-white text-[9px] font-mono font-bold text-zinc-300 hover:text-white transition">
-            VOL
-          </button>
-        </div>
-      </div>
+      <!-- 唱片下方提示字：PLAY / STOP -->
+      <span id="cdStatusLabel"
+            class="font-mono text-[10px] font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-surface/90 border border-emerald-400/40 text-emerald-400 shadow">
+        PLAY
+      </span>
     </div>
   </aside>
 
@@ -3837,185 +3871,233 @@
 
 
     // =========================================================================
-    // 14. 右下角旋轉黑膠唱片 Spotify 播放器 (L'Arc~en~Ciel 歌單 + 自動播放輔助)
+    // 14. 右下角 CD 視覺 + Spotify 曲目記憶續播 + 可收合歌單抽屜
     // =========================================================================
-    let spotifyEmbedController = null;
-    let isVinylPlaying = false;
-    let isVinylMuted = false;
-    let isVinylCollapsed = false;
-    let pendingAutoPlay = true;
+    const SPOTIFY_PLAYLIST_URL = 'https://open.spotify.com/playlist/47AdOMXTZnMCZfKVWVh8rp';
+    const SPOTIFY_PLAYLIST_URI = 'spotify:playlist:47AdOMXTZnMCZfKVWVh8rp';
+    const FALLBACK_ALBUM_COVER_URL = '';
+    const LAST_TRACK_STORAGE_KEY = 'lanemone_spotify_last_track_v1';
 
-    // L'Arc~en~Ciel 官方 Spotify 藝人 URI（自動循環播放彩虹經典與熱門曲目）
-    const LARC_SPOTIFY_URI = 'spotify:playlist:37i9dQZF1DZ06evO3JkjyO';
+    let isSpotifyDrawerOpen = false;
+    let isSpotifyActuallyPlaying = false;
+    let spotifyController = null;
+    let spotifyReady = false;
+    let playRequestedOnReady = false;
+    let lastPlayedTrackUri = '';
+    let lastPlayedTrackTitle = '';
+    let loadedTrackUriInController = '';
 
-    function updateVinylVisualState(playing) {
-      isVinylPlaying = playing;
-      const disc = document.getElementById('vinylDiscBody');
-      const playBtn = document.getElementById('vinylPlayPauseBtn');
-      const dot = document.getElementById('vinylStatusDot');
-      const ring = document.getElementById('vinylPrismRing');
+    function loadRememberedTrackState() {
+      try {
+        const raw = localStorage.getItem(LAST_TRACK_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.uri === 'string' && parsed.uri.startsWith('spotify:track:')) {
+          lastPlayedTrackUri = parsed.uri;
+          lastPlayedTrackTitle = String(parsed.title || '');
+          updateCurrentTrackBadge(lastPlayedTrackTitle);
+        }
+      } catch (e) {}
+    }
 
-      if (disc) {
-        disc.classList.toggle('vinyl-disc-spinning', playing);
-        disc.classList.toggle('vinyl-disc-paused', !playing);
-      }
-      if (playBtn) {
-        playBtn.textContent = playing ? '❚❚' : '▶';
-      }
-      if (dot) {
-        dot.className = playing ? 'text-emerald-400' : 'text-zinc-500';
-      }
-      if (ring) {
-        ring.style.opacity = playing ? '0.95' : '0.45';
+    function saveRememberedTrackState(uri, title) {
+      if (!uri || !String(uri).startsWith('spotify:track:')) return;
+      lastPlayedTrackUri = uri;
+      if (title) lastPlayedTrackTitle = title;
+      try {
+        localStorage.setItem(LAST_TRACK_STORAGE_KEY, JSON.stringify({
+          uri: lastPlayedTrackUri,
+          title: lastPlayedTrackTitle
+        }));
+      } catch (e) {}
+      updateCurrentTrackBadge(lastPlayedTrackTitle);
+    }
+
+    function updateCurrentTrackBadge(titleText) {
+      const badge = document.getElementById('spotifyCurrentTrackBadge');
+      if (!badge) return;
+      if (titleText) {
+        badge.textContent = `♪ ${titleText}`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.textContent = '';
+        badge.classList.add('hidden');
       }
     }
 
-    function toggleVinylPanel() {
-      const body = document.getElementById('vinylControlsBody');
-      if (!body) return;
-      isVinylCollapsed = !isVinylCollapsed;
-      body.classList.toggle('hidden', isVinylCollapsed);
-    }
-
-    let userWantedPlayBeforeReady = false;
-
-    function vinylTogglePlay() {
-      pendingAutoPlay = false;
-      const titleEl = document.getElementById('vinylTrackTitle');
-
-      if (!spotifyEmbedController) {
-        userWantedPlayBeforeReady = !userWantedPlayBeforeReady;
-        updateVinylVisualState(userWantedPlayBeforeReady);
-        if (titleEl) {
-          titleEl.textContent = userWantedPlayBeforeReady
-            ? '載入 Spotify 中，就緒後自動播放...'
-            : '已取消待命播放';
-        }
-        if (window.location.protocol === 'file:') {
-          showToast('本機直接開檔（file://）可能受限，建議用 localhost 或上傳 GitHub Pages 測試');
-        }
+    function setCdAlbumCover(coverUrl) {
+      const img = document.getElementById('cdAlbumCoverImg');
+      if (!img) return;
+      const cleanUrl = String(coverUrl || '').trim();
+      if (!cleanUrl || !/^https?:\/\//i.test(cleanUrl)) {
+        img.classList.add('hidden');
+        img.removeAttribute('src');
         return;
       }
-
-      spotifyEmbedController.togglePlay();
-    }
-
-    function vinylNextTrack() {
-      if (!spotifyEmbedController) return;
-      pendingAutoPlay = false;
-      if (typeof spotifyEmbedController.next === 'function') {
-        spotifyEmbedController.next();
-      } else {
-        spotifyEmbedController.play();
-      }
-    }
-
-    function vinylPrevTrack() {
-      if (!spotifyEmbedController) return;
-      pendingAutoPlay = false;
-      if (typeof spotifyEmbedController.previous === 'function') {
-        spotifyEmbedController.previous();
-      } else {
-        spotifyEmbedController.play();
-      }
-    }
-
-    function vinylToggleMute() {
-      const btn = document.getElementById('vinylMuteBtn');
-      isVinylMuted = !isVinylMuted;
-      if (spotifyEmbedController) {
-        if (typeof spotifyEmbedController.setVolume === 'function') {
-          spotifyEmbedController.setVolume(isVinylMuted ? 0 : 0.8);
-        } else if (isVinylMuted && isVinylPlaying) {
-          spotifyEmbedController.pause();
-        } else if (!isVinylMuted && !isVinylPlaying) {
-          spotifyEmbedController.play();
-        }
-      }
-      if (btn) {
-        btn.textContent = isVinylMuted ? 'MUTE' : 'VOL';
-        btn.classList.toggle('text-rose-400', isVinylMuted);
-        btn.classList.toggle('border-rose-400/50', isVinylMuted);
-      }
-    }
-
-    // 瀏覽器安全策略：若進站瞬間自動播放被阻擋，於使用者首次點擊或滑動時立即無縫啟動
-    function bindFirstInteractionAutoPlay() {
-      const unlockAudio = () => {
-        if (pendingAutoPlay && spotifyEmbedController && !isVinylPlaying) {
-          try {
-            spotifyEmbedController.play();
-          } catch (e) {}
-        }
-        if (isVinylPlaying) {
-          pendingAutoPlay = false;
-          ['pointerdown', 'keydown', 'touchstart'].forEach(evt =>
-            window.removeEventListener(evt, unlockAudio)
-          );
+      img.onload = () => img.classList.remove('hidden');
+      img.onerror = () => {
+        if (cleanUrl !== FALLBACK_ALBUM_COVER_URL && FALLBACK_ALBUM_COVER_URL) {
+          img.src = FALLBACK_ALBUM_COVER_URL;
+        } else {
+          img.classList.add('hidden');
         }
       };
-      ['pointerdown', 'keydown', 'touchstart'].forEach(evt =>
-        window.addEventListener(evt, unlockAudio, { passive: true })
-      );
+      img.src = cleanUrl;
+    }
+
+    // 透過 Spotify 官方公開 oEmbed API 抓取歌單封面與標題
+    async function fetchSpotifyPlaylistCover() {
+      setCdAlbumCover(FALLBACK_ALBUM_COVER_URL);
+      try {
+        const oembedUrl = `https://open.spotify.com/oembed?url=${encodeURIComponent(SPOTIFY_PLAYLIST_URL)}`;
+        const res = await fetch(oembedUrl);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data) {
+          if (data.thumbnail_url) setCdAlbumCover(data.thumbnail_url);
+          const titleEl = document.getElementById('spotifyDrawerTitle');
+          if (titleEl && data.title) titleEl.textContent = data.title;
+        }
+      } catch (err) {
+        // 若網路或 CORS 阻擋則維持彩虹光碟底圖
+      }
+    }
+
+    function syncCdPlayPauseState(playing) {
+      isSpotifyActuallyPlaying = Boolean(playing);
+      const disc = document.getElementById('vinylDiscBody');
+      const btnIcon = document.getElementById('vinylPlayPauseBtn');
+      const ring = document.getElementById('vinylPrismRing');
+      const labelEl = document.getElementById('cdStatusLabel');
+
+      if (disc) {
+        disc.classList.toggle('cd-disc-spinning', isSpotifyActuallyPlaying);
+        disc.classList.toggle('cd-disc-paused', !isSpotifyActuallyPlaying);
+      }
+      if (btnIcon) {
+        btnIcon.textContent = isSpotifyActuallyPlaying ? '❚❚' : '▶';
+        btnIcon.style.fontSize = isSpotifyActuallyPlaying ? '8px' : '9px';
+        btnIcon.className = isSpotifyActuallyPlaying
+          ? 'font-bold leading-none text-zinc-200'
+          : 'font-bold leading-none pl-[1px] text-emerald-400';
+      }
+      if (labelEl) {
+        labelEl.textContent = isSpotifyActuallyPlaying ? 'STOP' : 'PLAY';
+        labelEl.className = isSpotifyActuallyPlaying
+          ? 'font-mono text-[10px] font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-surface/90 border border-white/20 text-zinc-200 shadow'
+          : 'font-mono text-[10px] font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-surface/90 border border-emerald-400/40 text-emerald-400 shadow';
+      }
+      if (ring) {
+        ring.style.opacity = isSpotifyActuallyPlaying ? '0.95' : '0.55';
+      }
+    }
+
+    function toggleSpotifyDrawer(forceState) {
+      const drawer = document.getElementById('spotify-embed-drawer');
+      if (!drawer) return;
+      isSpotifyDrawerOpen = typeof forceState === 'boolean' ? forceState : !isSpotifyDrawerOpen;
+      drawer.classList.toggle('hidden', !isSpotifyDrawerOpen);
+    }
+
+    // 點擊空白處自動收合已展開的 Spotify 清單抽屜
+    document.addEventListener('pointerdown', (e) => {
+      if (!isSpotifyDrawerOpen) return;
+      const drawer = document.getElementById('spotify-embed-drawer');
+      const dock = document.getElementById('larc-vinyl-dock');
+      const clickedInsideDrawer = drawer && drawer.contains(e.target);
+      const clickedInsideDock = dock && dock.contains(e.target);
+      if (!clickedInsideDrawer && !clickedInsideDock) {
+        toggleSpotifyDrawer(false);
+      }
+    });
+
+    function triggerResumeOrPlayOnController(controller) {
+      if (!controller) return;
+      try {
+        // 若有記錄到上次播到的單曲 URI 且尚未載入該曲，先載入該曲再播放，避免每次重頭播第一首
+        if (lastPlayedTrackUri && loadedTrackUriInController !== lastPlayedTrackUri) {
+          loadedTrackUriInController = lastPlayedTrackUri;
+          controller.loadUri(lastPlayedTrackUri);
+          setTimeout(() => {
+            try { controller.play(); } catch (e) {}
+          }, 180);
+        } else {
+          controller.play();
+        }
+      } catch (err) {}
+    }
+
+    // 點擊 CD 中央：展開歌單並播放／暫停（重新播放時優先接續上次停下的那首）
+    function handleCdCenterClick() {
+      if (!isSpotifyDrawerOpen) {
+        toggleSpotifyDrawer(true);
+      }
+
+      if (spotifyController && spotifyReady) {
+        if (isSpotifyActuallyPlaying) {
+          try { spotifyController.pause(); } catch (err) {}
+        } else {
+          triggerResumeOrPlayOnController(spotifyController);
+        }
+      } else {
+        playRequestedOnReady = true;
+      }
     }
 
     window.onSpotifyIframeApiReady = (IFrameAPI) => {
-      const element = document.getElementById('spotify-embed-iframe');
-      if (!element) return;
+      const targetEl = document.getElementById('spotify-official-embed');
+      if (!targetEl) return;
 
-      const options = {
-        uri: LARC_SPOTIFY_URI,
-        width: '300',
-        height: '80',
-        theme: 'dark'
-      };
+      IFrameAPI.createController(
+        targetEl,
+        {
+          uri: SPOTIFY_PLAYLIST_URI,
+          width: '100%',
+          height: '152',
+          theme: 'dark'
+        },
+        (EmbedController) => {
+          spotifyController = EmbedController;
 
-      IFrameAPI.createController(element, options, (EmbedController) => {
-        spotifyEmbedController = EmbedController;
+          EmbedController.addListener('ready', () => {
+            spotifyReady = true;
+            if (playRequestedOnReady) {
+              playRequestedOnReady = false;
+              triggerResumeOrPlayOnController(EmbedController);
+            }
+          });
 
-        EmbedController.addListener('ready', () => {
-          const titleEl = document.getElementById('vinylTrackTitle');
-          if (titleEl && (titleEl.textContent === '準備播放彩虹歌單...' || titleEl.textContent === '載入 Spotify 中，就緒後自動播放...')) {
-            titleEl.textContent = "L'Arc~en~Ciel 精選播放中";
-          }
-          if (userWantedPlayBeforeReady) {
-            userWantedPlayBeforeReady = false;
-            try {
-              EmbedController.play();
-            } catch (e) {}
-          }
-          // 嘗試進站自動播放
-          try {
-            EmbedController.play();
-          } catch (e) {}
-        });
+          EmbedController.addListener('playback_update', (e) => {
+            const data = e && e.data ? e.data : {};
+            const nowPlaying = Boolean(data && !data.isPaused);
+            syncCdPlayPauseState(nowPlaying);
 
-        EmbedController.addListener('playback_update', (e) => {
-          const data = e && e.data ? e.data : {};
-          const playing = Boolean(data && !data.isPaused);
-          updateVinylVisualState(playing);
-          if (playing) pendingAutoPlay = false;
+            const trackObj = data.track || {};
+            const trackUri = String(data.playingURI || trackObj.uri || '').trim();
+            const trackTitle = String(trackObj.name || trackObj.title || '').trim();
+            if (trackUri.startsWith('spotify:track:')) {
+              loadedTrackUriInController = trackUri;
+              saveRememberedTrackState(trackUri, trackTitle);
+            } else if (trackTitle) {
+              updateCurrentTrackBadge(trackTitle);
+            }
 
-          // 即時更新正在播放的曲名
-          const trackName =
-            (data.playingURI && data.title) ||
-            (data.track && data.track.name) ||
-            data.name ||
-            '';
-          if (trackName) {
-            const titleEl = document.getElementById('vinylTrackTitle');
-            if (titleEl) titleEl.textContent = trackName;
-          }
-        });
-
-        bindFirstInteractionAutoPlay();
-      });
+            const dynamicCover =
+              (trackObj.album && trackObj.album.images && trackObj.album.images[0] && trackObj.album.images[0].url) ||
+              (data.coverArt && data.coverArt.sources && data.coverArt.sources[0] && data.coverArt.sources[0].url) ||
+              '';
+            if (dynamicCover) {
+              setCdAlbumCover(dynamicCover);
+            }
+          });
+        }
+      );
     };
 
-    function loadSpotifyIframeApiScript() {
-      if (document.getElementById('spotify-iframe-api-script')) return;
+    function initSpotifyIframeApi() {
+      if (document.getElementById('spotify-iframe-api-js')) return;
       const script = document.createElement('script');
-      script.id = 'spotify-iframe-api-script';
+      script.id = 'spotify-iframe-api-js';
       script.src = 'https://open.spotify.com/embed/iframe-api/v1';
       script.async = true;
       document.body.appendChild(script);
@@ -4027,7 +4109,10 @@
     async function initProductionApp() {
       syncCanonicalAndOgMeta();
       startPrismAmbientOrbs();
-      loadSpotifyIframeApiScript();
+      loadRememberedTrackState();
+      syncCdPlayPauseState(false);
+      fetchSpotifyPlaylistCover();
+      initSpotifyIframeApi();
       restoreSessionState();
       renderMemberStatusPill();
       setupAdminSecretTrigger();

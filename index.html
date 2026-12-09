@@ -1039,7 +1039,22 @@
               加入白名單
             </button>
           </div>
-          <p class="text-[11px] text-zinc-500">※ 大量匯入成員名單請直接貼入私人 Google 試算表的「白名單」工作表（A欄：FB顯示名稱、B欄：FB個人網址）。</p>
+          <p class="text-[11px] text-zinc-500">※ 單筆新增可直接使用上方欄位；批次匯入請使用下方書籤一鍵抓取框。</p>
+        </div>
+
+        <div class="bg-void border border-emerald-500/35 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-bold text-emerald-300">書籤一鍵抓取・批次匯入新社員（自動排除舊成員）：</label>
+          </div>
+          <textarea id="batchWhitelistTextarea" rows="4"
+                    placeholder="在 FB 社團「成員」頁面點擊書籤小工具後，直接在此按 Ctrl+V 貼上（每行自動包含：FB顯示名稱 + 社團個人網址）"
+                    class="w-full bg-surface border border-white/15 p-2.5 text-xs text-white focus:outline-none focus:border-emerald-400 font-mono"></textarea>
+          <div class="flex justify-end">
+            <button type="button" id="batchImportSubmitBtn" onclick="adminBatchImportWhitelist()"
+                    class="min-h-[38px] px-4 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+              自動去重並批次匯入白名單
+            </button>
+          </div>
         </div>
 
         <div class="border border-white/15 bg-void">
@@ -2326,15 +2341,14 @@
               </div>
             `;
           } else {
+            const cleanBuyerLabel = (ticket.negotiator && ticket.negotiator !== "管理員・L'Anemone FC" && ticket.negotiator !== "L'Anemone FC")
+              ? ticket.negotiator
+              : (currentLang === 'ja' ? '自己マッチング' : (currentLang === 'en' ? 'Self-Matched' : '自行媒合'));
+
             actionButtonsHtml = `
               <div class="space-y-2">
                 <div class="w-full py-2.5 bg-void border border-white/10 text-center text-xs text-zinc-400">
-                  ${t('card_matched_box', {
-                  buyer: escapeHtml(
-                    ticket.negotiator ||
-                    (currentLang === 'ja' ? '自己マッチング' : (currentLang === 'en' ? 'Self-Matched' : '自行媒合'))
-                  )
-                })}
+                  ${t('card_matched_box', { buyer: escapeHtml(cleanBuyerLabel) })}
                 </div>
                 ${isOwnerOrAdmin ? `
                   <div class="grid ${showReportBtn ? 'grid-cols-2' : 'grid-cols-1'} gap-1.5">
@@ -3401,6 +3415,40 @@
         showToast(`✓ 已將「${fbName}」加入白名單`);
       } catch (err) {
         showToast('新增失敗：' + err.message);
+      }
+    }
+
+    async function adminBatchImportWhitelist() {
+      const textarea = document.getElementById('batchWhitelistTextarea');
+      const rawText = textarea.value.trim();
+      if (!rawText) {
+        showToast('請先點擊書籤抓取名單並貼上內容');
+        return;
+      }
+
+      const btn = document.getElementById('batchImportSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = '比對去重匯入中...';
+
+      try {
+        const res = await apiPost({
+          action: 'adminAction',
+          adminToken: currentUser.adminToken,
+          subAction: 'batchImportWhitelist',
+          rawText: rawText
+        });
+        if (!res.ok) {
+          showToast(res.error || '批次匯入失敗');
+          return;
+        }
+        textarea.value = '';
+        await loadAdminDashboardData();
+        showToast(`✓ 匯入完成！新增 ${res.addedCount} 位新社員（自動略過 ${res.skippedCount} 位舊成員）`);
+      } catch (err) {
+        showToast('批次匯入失敗：' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '自動去重並批次匯入白名單';
       }
     }
 

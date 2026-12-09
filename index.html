@@ -2329,7 +2329,12 @@
             actionButtonsHtml = `
               <div class="space-y-2">
                 <div class="w-full py-2.5 bg-void border border-white/10 text-center text-xs text-zinc-400">
-                  ${t('card_matched_box', { buyer: escapeHtml(ticket.negotiator || "L'Anemone FC") })}
+                  ${t('card_matched_box', {
+                  buyer: escapeHtml(
+                    ticket.negotiator ||
+                    (currentLang === 'ja' ? '自己マッチング' : (currentLang === 'en' ? 'Self-Matched' : '自行媒合'))
+                  )
+                })}
                 </div>
                 ${isOwnerOrAdmin ? `
                   <div class="grid ${showReportBtn ? 'grid-cols-2' : 'grid-cols-1'} gap-1.5">

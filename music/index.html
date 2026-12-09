@@ -160,9 +160,9 @@
 
     /* 官網風格高對比細邊框霧面玻璃卡片（可隱約透出後方彩虹光影） */
     .editorial-card {
-      background: linear-gradient(180deg, rgba(18, 20, 29, 0.80) 0%, rgba(10, 11, 16, 0.88) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(18, 20, 29, 0.72) 0%, rgba(10, 11, 16, 0.82) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.13);
       transition: border-color 0.25s ease, background 0.25s ease;
     }
@@ -268,37 +268,34 @@
       pointer-events: none;
     }
 
-    /* 固定在畫面右下角（手機版高於底部固定列與 TOP 鍵），不滑動收合 */
-    #larc-vinyl-dock {
-      position: fixed;
-      right: 0.25rem;
-      bottom: calc(5.75rem + env(safe-area-inset-bottom));
-      z-index: 45;
+    /* 手機版不顯示 CD 播放器與歌單抽屜，避免壓迫票務資訊與底部操作列 */
+    #larc-vinyl-dock,
+    #spotify-embed-drawer {
+      display: none !important;
     }
 
     @media (min-width: 768px) {
       #larc-vinyl-dock {
+        display: block !important;
+        position: fixed;
         right: 1rem;
         bottom: 1.5rem;
+        z-index: 45;
       }
-    }
 
-    /* 展開的 Spotify 官方清單抽屜，位於右下角 CD 上方，收合狀態不佔版面 */
-    #spotify-embed-drawer {
-      position: fixed;
-      right: 0.75rem;
-      bottom: calc(11rem + env(safe-area-inset-bottom));
-      z-index: 45;
-      width: min(324px, calc(100vw - 1.5rem));
-      border-radius: 16px;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    @media (min-width: 768px) {
       #spotify-embed-drawer {
+        display: block !important;
+        position: fixed;
         right: 1.25rem;
         bottom: 6.85rem;
+        z-index: 45;
         width: 332px;
+        border-radius: 16px;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      #spotify-embed-drawer.hidden {
+        display: none !important;
       }
     }
   </style>
@@ -3753,15 +3750,19 @@
       if (!stage) return;
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      // 桌機 6 顆 / 手機 4 顆獨立不規則運動的光暈（兼顧流暢度與省電）
-      const orbCount = window.innerWidth < 768 ? 4 : 6;
+      // 手機版強化彩虹光暈大小與可見度（避免被窄螢幕與卡片遮罩吃掉）；桌機維持 6 顆柔和光暈
+      const isMobileViewport = window.innerWidth < 768;
+      const orbCount = isMobileViewport ? 5 : 6;
       const orbs = Array.from({ length: orbCount }, (_, idx) => {
         const el = document.createElement('div');
         el.className = 'prism-scroll-orb';
-        const size = 340 + (idx % 3) * 115;
+        const size = isMobileViewport ? (310 + (idx % 3) * 95) : (340 + (idx % 3) * 115);
         el.style.width = `${size}px`;
         el.style.height = `${size}px`;
-        el.style.opacity = '0.30';
+        el.style.opacity = isMobileViewport ? '0.46' : '0.30';
+        if (isMobileViewport) {
+          el.style.filter = 'blur(68px)';
+        }
 
         const startX = 12 + Math.random() * 76;
         const startY = 12 + Math.random() * 76;
@@ -3833,7 +3834,11 @@
           orb.hue = (orb.hue + orb.hueSpeed + 360) % 360;
           const h1 = orb.hue.toFixed(1);
           const h2 = ((orb.hue + 28) % 360).toFixed(1);
-          orb.el.style.background = `radial-gradient(circle, hsla(${h1}, 92%, 58%, 0.86) 0%, hsla(${h2}, 88%, 54%, 0.36) 44%, transparent 72%)`;
+          if (isMobileViewport) {
+            orb.el.style.background = `radial-gradient(circle, hsla(${h1}, 96%, 62%, 0.94) 0%, hsla(${h2}, 92%, 56%, 0.48) 50%, transparent 76%)`;
+          } else {
+            orb.el.style.background = `radial-gradient(circle, hsla(${h1}, 92%, 58%, 0.86) 0%, hsla(${h2}, 88%, 54%, 0.36) 44%, transparent 72%)`;
+          }
 
           // 2. 極緩慢朝向新目標點漫遊
           orb.curX += (orb.targetX - orb.curX) * 0.008;

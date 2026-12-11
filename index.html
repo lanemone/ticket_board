@@ -2,7 +2,7 @@
 <html lang="zh-Hant" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>L'Anemone TB | L'Arc-en-Ciel 35th L'Anniversary TOUR -BEYOND- in TAIPEI 票務互助平台（原價讓票・換票・求票）</title>
   <meta name="description" content="L'Anemone FC 社團成員專屬原價讓票、換票與求票互助看板。2027年3月6日、3月7日台北小巨蛋 L'Arc-en-Ciel (L'Arc~en~Ciel 彩虹樂團) 35th L'Anniversary TOUR -BEYOND- in TAIPEI 35周年演唱會，理想國 LiveNationTaiwan 主辦、拓元售票官方原價轉讓與歌迷安全互助媒合平台。" />
   <meta name="keywords" content="L'Anemone,L'Anemone FC,L'Anemone TB,讓票,換票,求票,原價讓票,演唱會讓票,演唱會換票,L'Arc-en-Ciel,L'Arc~en~Ciel,hyde,ken,tetsuya,yukihiro,L'35,L'Anniversary,BEYOND,Taipei,彩虹樂團,台北小巨蛋,35周年,理想國,LiveNationTaiwan,拓元售票,台北演唱會,日搖" />
@@ -298,6 +298,17 @@
         display: none !important;
       }
     }
+    /* iOS Safari / Chrome 網址列動態縮放時，確保底部固定列延伸覆蓋最底端不露縫 */
+    #mobile-bottom-bar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 60px;
+      background: #08080c;
+      pointer-events: none;
+    }
   </style>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -506,11 +517,11 @@
     </div>
   </footer>
 
-  <!-- 手機版底部固定操作列 (獨立置於 main 與 footer 之外，水平單列不折行) -->
+  <!-- 手機版底部固定操作列 (独立置於 main 與 footer 之外，緊貼視窗最底部不浮空) -->
   <div id="mobile-bottom-bar"
        class="md:hidden fixed bottom-0 left-0 right-0 z-40 w-full"
-       style="background: rgba(8,8,12,0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,0.12);">
-    <div style="display: flex; flex-direction: row; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));">
+       style="position: fixed; left: 0; right: 0; bottom: 0; transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0); background: #08080c; border-top: 1px solid rgba(255,255,255,0.14); padding-bottom: env(safe-area-inset-bottom, 0px);">
+    <div style="display: flex; flex-direction: row; align-items: center; gap: 0.75rem; padding: 0.7rem 1rem 0.7rem;">
       <button type="button" onclick="handleOpenPostModal()"
               style="flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 46px; display: flex; align-items: center; justify-content: center; background: #ffffff; color: #08080c; font-weight: 700;"
               class="px-3 active:bg-zinc-200 text-xs tracking-wider shadow-lg">

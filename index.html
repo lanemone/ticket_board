@@ -1319,6 +1319,29 @@
     // 1. 多語系地道歌迷口語字典 (繁中預設 / 日本語 / English，純文字無 Emoji)
     // =========================================================================
     let currentLang = 'zh';
+    const SESSION_LANG_KEY = 'lanemone_preferred_lang_v1';
+
+    function detectInitialLanguage() {
+      // 1. 優先讀取使用者先前手動選擇的語系
+      try {
+        const saved = localStorage.getItem(SESSION_LANG_KEY);
+        if (saved && I18N[saved]) return saved;
+      } catch (e) {}
+
+      // 2. 否則讀取瀏覽器語系自動判斷
+      const candidates = (navigator.languages && navigator.languages.length)
+        ? navigator.languages
+        : [navigator.language || navigator.userLanguage || 'zh'];
+
+      for (const raw of candidates) {
+        const code = String(raw || '').toLowerCase();
+        if (code.startsWith('ja')) return 'ja';
+        if (code.startsWith('zh')) return 'zh';
+        if (code.startsWith('en')) return 'en';
+      }
+
+      return 'zh';
+    }
 
     const I18N = {
       zh: {
@@ -1799,9 +1822,16 @@
       return text;
     }
 
-    function setLanguage(lang) {
+    function setLanguage(lang, isUserSelection = true) {
+      if (!I18N[lang]) lang = 'zh';
       currentLang = lang;
       document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : (lang === 'ja' ? 'ja' : 'en');
+
+      if (isUserSelection) {
+        try {
+          localStorage.setItem(SESSION_LANG_KEY, lang);
+        } catch (e) {}
+      }
 
       const langSelect = document.getElementById('langSelect');
       if (langSelect && langSelect.value !== lang) {
@@ -4123,6 +4153,7 @@
     // 15. 正式環境初始化啟動引擎
     // =========================================================================
     async function initProductionApp() {
+      setLanguage(detectInitialLanguage(), false);
       syncCanonicalAndOgMeta();
       startPrismAmbientOrbs();
       loadRememberedTrackState();
